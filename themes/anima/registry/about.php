@@ -29,6 +29,6 @@ return [
   'quality_title'  => ['label'=>'Quality — judul',  'type'=>'html','group'=>'Quality','default'=>'Our Quality <span class="blue">Standards</span>'],
   'quality_intro'  => ['label'=>'Quality — intro',  'type'=>'text','group'=>'Quality','default'=>'Our commitment to quality and excellence is reflected in the international standards we uphold.'],
 
-  'certs_title'    => ['label'=>'Cert — judul',     'type'=>'html','group'=>'Certifications','default'=>'List of <span class="blue">Certification</span>'],
+  'certs_title'    => ['label'=>'Cert — judul',     'type'=>'html','group'=>'Certifications','default'=>'Technical <span class="blue">Credentials</span>'],
   'certs_intro'    => ['label'=>'Cert — intro',     'type'=>'text','group'=>'Certifications','default'=>'We take pride in our remarkable achievements, including surpassing sales targets and consistently delivering exceptional customer satisfaction.'],
 ];

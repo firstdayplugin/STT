@@ -301,13 +301,13 @@ $abhero = aimg('about', 'hero_img', uploads_url('design3/towers-up.jpg'));
   <script src="<?= theme_asset('assets/js/aboutquality.js') ?>" defer></script>
   <?php endif; ?>
 
-  <!-- List of Certification — "Brand Credential Wall" (light, pinned & scroll-
+  <!-- Technical Credentials — "Brand Credential Wall" (light, pinned & scroll-
        scrubbed). Vertical scroll walks through vendor categories; each category's
        badges light up one-by-one into a wall, the active category index highlights,
        and the tabs are clickable. Motion in aboutcert.js; static per-category grid
        on mobile. CMS: about_items 'cert' (grup = category). -->
   <?php if ($certs): $cwn = count($certsByBrand); $cwi = 0; ?>
-  <section class="cw-wrap" id="cwWrap" aria-label="List of Certification" style="height:<?= max(320, $cwn * 115) ?>vh">
+  <section class="cw-wrap" id="cwWrap" aria-label="Technical Credentials" style="height:<?= max(320, $cwn * 115) ?>vh">
     <div class="cw-pin">
       <div class="cw-head">
         <div class="cw-eyebrow">Proven Professional</div>
