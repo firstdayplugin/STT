@@ -67,7 +67,7 @@ return [
   'why2_title'=> ['label'=>'Why 2 — judul','type'=>'text','group'=>'Why Us','default'=>'Broad Range of Solutions & Services'],
   'why2_sub'  => ['label'=>'Why 2 — sub',  'type'=>'text','group'=>'Why Us','default'=>'Dari infrastruktur, cloud, hingga AI dalam satu atap'],
   'why3_title'=> ['label'=>'Why 3 — judul','type'=>'text','group'=>'Why Us','default'=>'Enterprise Solutions Mastery'],
-  'why3_sub'  => ['label'=>'Why 3 — sub',  'type'=>'text','group'=>'Why Us','default'=>'Penguasaan solusi enterprise yang matang dan teruji lintas industri'],
+  'why3_sub'  => ['label'=>'Why 3 — sub',  'type'=>'text','group'=>'Why Us','default'=>'Empowering business through integrated technology and enterprise solutions.'],
   'why4_title'=> ['label'=>'Why 4 — judul','type'=>'text','group'=>'Why Us','default'=>'Customer Success Satisfaction'],
   'why4_sub'  => ['label'=>'Why 4 — sub',  'type'=>'text','group'=>'Why Us','default'=>'Success-first, komitmen penuh di tiap proyek'],
   'why1_img'  => ['label'=>'Why 1 — gambar','type'=>'image','group'=>'Why Us','default'=>''],
