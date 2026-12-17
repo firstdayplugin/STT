@@ -237,7 +237,15 @@ $abhero = aimg('about', 'hero_img', uploads_url('design3/towers-up.jpg'));
        through a central spotlight; the centred card is big & clear with its year,
        and the org + title read below. Motion in aboutawards.js; static grid on
        mobile. CMS: about_items 'award' (tahun / teks=org / judul / gambar). -->
-  <?php if ($awards): $awn = count($awards); ?>
+  <?php if ($awards): $awn = count($awards);
+    // Year pagination (like "Our Milestone"): distinct years → index of that year's
+    // first award card in the coverflow. $awards is already sorted newest → oldest.
+    $aw_years = [];
+    foreach ($awards as $aw_idx => $aw_row) {
+      $aw_y = trim((string)($aw_row['tahun'] ?? ''));
+      if ($aw_y !== '' && !isset($aw_years[$aw_y])) $aw_years[$aw_y] = $aw_idx;
+    }
+  ?>
   <section class="aw-wrap" id="awWrap" aria-label="Awards">
     <div class="aw-pin">
       <div class="aw-glow" aria-hidden="true"></div>
@@ -261,7 +269,16 @@ $abhero = aimg('about', 'hero_img', uploads_url('design3/towers-up.jpg'));
         <?php endforeach; ?>
       </div>
       <div class="aw-info" id="awInfo"><div class="org"></div><div class="ttl"></div></div>
-      <div class="aw-hint" aria-hidden="true">hover an award to travel through the years &rarr;</div>
+      <?php if (count($aw_years) > 1): $ayn = count($aw_years); $aw_yi = 0; ?>
+      <!-- Year pagination — mirrors "Our Milestone" rail; click a year to jump. -->
+      <div class="aw-rail" id="awRail">
+        <div class="aw-line"></div><div class="aw-fill" id="awFill"></div><div class="aw-head-dot" id="awDot"></div>
+        <?php foreach ($aw_years as $aw_y => $aw_cidx): ?>
+          <div class="aw-yr" data-idx="<?= (int)$aw_cidx ?>" style="left:<?= $ayn > 1 ? (($aw_yi / ($ayn - 1)) * 100) : 0 ?>%"><b></b><?= htmlspecialchars($aw_y) ?></div>
+        <?php $aw_yi++; endforeach; ?>
+      </div>
+      <?php endif; ?>
+      <div class="aw-hint" aria-hidden="true">hover an award, or click a year, to travel &rarr;</div>
     </div>
   </section>
   <script src="<?= theme_asset('assets/js/aboutawards.js') ?>" defer></script>

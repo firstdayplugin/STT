@@ -20,12 +20,30 @@
   if (!cards.length) return;
   var infoOrg = info.querySelector('.org'), infoTtl = info.querySelector('.ttl');
 
+  // Year pagination rail (mirrors "Our Milestone"): each .aw-yr carries data-idx =
+  // the coverflow index of that year's first award card.
+  var rail = document.getElementById('awRail');
+  var fill = document.getElementById('awFill'), dot = document.getElementById('awDot');
+  var yrs = rail ? [].slice.call(rail.querySelectorAll('.aw-yr')) : [];
+  var idxs = yrs.map(function (y) { return parseInt(y.getAttribute('data-idx'), 10) || 0; });
+  var NY = yrs.length;
+
   var MQ = window.matchMedia('(max-width:860px), (prefers-reduced-motion:reduce)');
   var clamp = function (v, a, b) { return v < a ? a : (v > b ? b : v); };
   var N = cards.length;
   var p = 0, target = 0, hovering = false, running = false, lastAct = -1;
   var dir = 1, armed = true;   // dir: +1 toward oldest, -1 back toward newest; a fresh hover flips it at each end
   var SPEED = 1 / Math.max(1, (N - 1)) / 90;   // full sweep in a few seconds, scales with the number of awards
+
+  // Map a coverflow position (card index, float) to year-space (0 .. NY-1), using
+  // the per-year first-card breakpoints, so the rail dot sits under the right year.
+  function posToYear(pos) {
+    if (!NY) return 0;
+    if (pos <= idxs[0]) return 0;
+    for (var k = 0; k < NY - 1; k++) { if (pos <= idxs[k + 1]) return k + (pos - idxs[k]) / Math.max(1, (idxs[k + 1] - idxs[k])); }
+    var a = idxs[NY - 1], b = Math.max(a + 1, N - 1);
+    return (NY - 1) + Math.min(1, (pos - a) / (b - a));
+  }
 
   function render() {
     var pos = p * (N - 1);
@@ -44,6 +62,13 @@
     if (act !== lastAct) {
       lastAct = act; var c = cards[act];
       if (c) { infoOrg.textContent = c.getAttribute('data-org') || ''; infoTtl.textContent = c.getAttribute('data-ttl') || ''; }
+    }
+    if (NY) {                                   // drive the year rail (fill + dot + active label)
+      var yf = clamp(posToYear(pos), 0, NY - 1), fr = yf / (NY - 1 || 1);
+      if (fill) fill.style.width = (fr * 100) + '%';
+      if (dot) { var rb = rail.getBoundingClientRect(); dot.style.left = (fr * rb.width) + 'px'; }
+      var yact = Math.round(yf);
+      yrs.forEach(function (y, i) { y.classList.toggle('on', i === yact); y.classList.toggle('past', i < yact); });
     }
   }
 
@@ -68,6 +93,15 @@
     hovering = h;
   });
   stage.addEventListener('mouseleave', function () { hovering = false; armed = true; });
+
+  // Click a year on the rail to jump straight to that year's first award.
+  yrs.forEach(function (y, i) {
+    y.addEventListener('click', function () {
+      target = clamp(idxs[i] / (N - 1 || 1), 0, 1); armed = true;
+      if (target >= 1) dir = -1; else if (target <= 0) dir = 1;
+      start();
+    });
+  });
 
   (MQ.addEventListener ? MQ.addEventListener('change', start) : MQ.addListener(start));
   start();
