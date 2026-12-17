@@ -335,7 +335,7 @@ $abhero = aimg('about', 'hero_img', uploads_url('design3/towers-up.jpg'));
         <aside class="cw-side">
           <div class="cw-catwrap">
             <?php $cwi = 0; foreach ($certsByBrand as $brand => $items): ?>
-              <div class="cw-cat<?= $cwi === 0 ? ' on' : '' ?>"><div class="n"><?= htmlspecialchars($brand) ?></div><div class="c"><b><?= count($items) ?></b>certifications</div></div>
+              <div class="cw-cat<?= $cwi === 0 ? ' on' : '' ?>"><div class="n"><?= htmlspecialchars($brand) ?></div></div>
             <?php $cwi++; endforeach; ?>
           </div>
           <ol class="cw-nav" id="cwNav">

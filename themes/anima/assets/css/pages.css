@@ -1568,7 +1568,7 @@ body.sol-modal-open{overflow:hidden}
 .cw-head p{margin:11px auto 0;max-width:560px;color:#64748b;font-size:13.5px;line-height:1.55}
 .cw-body{flex:1;display:grid;grid-template-columns:280px 1fr;gap:28px;padding:3vh clamp(28px,5vw,72px) 4vh;align-items:center;min-height:0}
 .cw-side{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;gap:18px}
-.cw-catwrap{position:relative;min-height:112px}
+.cw-catwrap{position:relative;min-height:84px}
 .cw-cat{position:absolute;inset:0;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
 .cw-cat.on{opacity:1;transform:none}
 .cw-cat .n{font-size:clamp(24px,2.3vw,33px);font-weight:700;letter-spacing:-.02em;line-height:1.08;
