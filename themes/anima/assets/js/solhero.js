@@ -59,9 +59,18 @@
   function pad2(n){ return (n<10?'0':'')+n; }
   function updateCount(){ if(shNavNum) shNavNum.textContent=pad2(cur+1); }
   updateCount();
-  function tick(){ cur=(cur+1)%N; setSlide(cur,false); updateCount(); }
-  var auto=setInterval(tick,4600);
-  function go(dir){ clearInterval(auto); cur=(cur+dir+N)%N; setSlide(cur,false); updateCount(); auto=setInterval(tick,4600); }
+  // Auto-advance: hold the first slide (Enterprise Infrastructure) noticeably
+  // longer so it doesn't jump straight to Cybersecurity, and only start cycling
+  // once the showcase is actually in view (so slide 1 is seen fresh on first load).
+  var DWELL=6200, FIRST_DWELL=9000, auto=null, started=false;
+  function schedule(ms){ clearTimeout(auto); auto=setTimeout(tick, ms); }
+  function tick(){ cur=(cur+1)%N; setSlide(cur,false); updateCount(); schedule(DWELL); }
+  function startAuto(){ if(started) return; started=true; schedule(FIRST_DWELL); }
+  if('IntersectionObserver' in window){
+    var _io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ startAuto(); _io.disconnect(); } }); }, {threshold:0.4});
+    _io.observe(sec);
+  } else { startAuto(); }
+  function go(dir){ started=true; cur=(cur+dir+N)%N; setSlide(cur,false); updateCount(); schedule(DWELL); }
   if(shNav){
     var _pv=shNav.querySelector('.sh-nav-prev'), _nx=shNav.querySelector('.sh-nav-next');
     if(_pv) _pv.addEventListener('click',function(){ go(-1); });

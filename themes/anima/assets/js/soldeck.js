@@ -19,20 +19,10 @@
   var MQ = window.matchMedia('(max-width:860px), (prefers-reduced-motion:reduce)');
   var clamp = function (v, a, b) { return v < a ? a : (v > b ? b : v); };
   var N = panels.length, p = 0, cur = -1, running = false;
-  // Hold the first panel (Enterprise Infrastructure) longer: the panel-0 -> panel-1
-  // transition is stretched over FIRST_HOLD of the scrub range so it does not jump
-  // straight to Cybersecurity. Remaining panels share the rest evenly.
-  var FIRST_HOLD = (N > 2) ? 0.40 : (1 / Math.max(1, N - 1));
 
-  // scrub progress (0..1) at which panel i sits — inverse of the remap in frame().
-  function progFor(i) {
-    if (N <= 2) return i / Math.max(1, N - 1);
-    if (i <= 0) return 0;
-    return FIRST_HOLD + (i - 1) / (N - 2) * (1 - FIRST_HOLD);
-  }
   function goTo(i) {
     var vh = innerHeight, H = wrap.offsetHeight, dtop = wrap.offsetTop;
-    scrollTo({ top: dtop + (H - vh * 2) * progFor(i), behavior: 'smooth' });
+    scrollTo({ top: dtop + (H - vh * 2) * (i / Math.max(1, N - 1)), behavior: 'smooth' });
   }
   btns.forEach(function (b) { b.addEventListener('click', function () { if (!MQ.matches) goTo(+b.getAttribute('data-i')); }); });
 
@@ -41,13 +31,7 @@
     var vh = innerHeight, dtop = wrap.offsetTop, H = wrap.offsetHeight;
     var rawP = clamp((scrollY - dtop) / Math.max(1, (H - vh * 2)), 0, 1);
     p += (rawP - p) * 0.05; if (Math.abs(rawP - p) < 0.0003) p = rawP;   // heavy
-    // remap: stretch the first segment (panel 0 -> 1) so Enterprise Infrastructure
-    // holds longer before Cybersecurity; the rest map evenly.
-    var pos;
-    if (N <= 2) pos = p * (N - 1);
-    else if (p <= FIRST_HOLD) pos = p / FIRST_HOLD;                 // 0 -> 1 over FIRST_HOLD
-    else pos = 1 + (p - FIRST_HOLD) / (1 - FIRST_HOLD) * (N - 2);   // 1 -> N-1 over the rest
-    var act = Math.round(pos);
+    var pos = p * (N - 1), act = Math.round(pos);
     panels.forEach(function (pn, i) {
       var d = i - pos, ad = Math.abs(d);
       pn.style.opacity = clamp(1 - ad * 2.1, 0, 1).toFixed(3);
