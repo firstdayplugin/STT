@@ -58,8 +58,24 @@ $ring_caps = [ // keyed by node label → [blurb, link text, link href]
   'Optimize' => [$gc('cap_optimize', 'We continuously tune performance, cost, and resilience.'), '→ Infrastructure · Cybersecurity', url('services')],
 ];
 
-// Trusted-by logos (monochrome white, no boxes; full-width). uploads/services/logos/.
+// Trusted-by — two modes. Flip $trust_mode to 'logos' to bring the client-logo
+// wall back (it is kept intact below, just not rendered while mode = 'awards').
+$trust_mode = 'awards'; // 'awards' | 'logos'
+// [LOGOS] monochrome white, no boxes, full-width. uploads/services/logos/.
 $trust_logos = [['erha.png','Erha',20],['cinema-xxi.png','Cinema XXI',22],['dell.png','Dell Technologies',16],['cyble.png','Cyble',24],['iso-27001.png','ISO/IEC 27001',38]];
+// [AWARDS] customer award photos on blue cards. uploads/services/awards/.
+$trust_awards = [
+  ['dana-best-vendor-2022.png',             'DANA — Best Performing Vendor 2022'],
+  ['prodia-vendor-excellence-2024.png',     'Prodia — Vendor Excellence Award 2024'],
+  ['angkasa-pura-infinite-synergy-2026.png','Angkasa Pura — Infinite Synergy Vendor Gathering 2026'],
+  ['electronic-city-25th-2026.png',         'Electronic City — 25th Anniversary'],
+  ['peruri-vendor-award-2026.png',          'Peruri — Vendor Award 2026'],
+  ['bintang-toedjoe-2025.png',              'Bintang Toedjoe — Vendor Performance Evaluation 2025'],
+  ['kalbe-excellent.png',                   'Kalbe — Vendor Evaluation A (Excellent)'],
+  ['kalbe-nutritionals-a.png',              'Kalbe Nutritionals — Vendor Evaluation A'],
+  ['bintang-toedjoe-platinum.png',          'Bintang Toedjoe — Vendor Evaluation A (Platinum)'],
+  ['bintang-toedjoe-nonrmpm.png',           'Bintang Toedjoe — Vendor Evaluation A (Platinum)'],
+];
 
 // Benefit cards for "Two Areas".
 $benes = [
@@ -117,13 +133,21 @@ include theme_path('templates/layouts/header.php');
         <div class="sx-stat"><b><?= htmlspecialchars($gc('stat3_n','425+')) ?></b><span><?= htmlspecialchars($gc('stat3_l','Projects delivered')) ?></span></div>
         <div class="sx-stat"><b><?= htmlspecialchars($gc('stat4_n','Professional')) ?></b><span><?= htmlspecialchars($gc('stat4_l','Certified expert')) ?></span></div>
       </div>
-      <div class="sx-trust">
+      <div class="sx-trust<?= $trust_mode === 'awards' ? ' sx-trust-aw' : '' ?>">
         <span class="lab"><?= htmlspecialchars(t('trusted_by','Trusted by')) ?></span>
-        <div class="logos">
-          <?php foreach ($trust_logos as [$file,$alt,$h]): ?>
-            <img class="sx-logo" style="height:<?= (int)$h ?>px" src="<?= htmlspecialchars(uploads_url('services/logos/'.$file)) ?>" alt="<?= htmlspecialchars($alt) ?>" loading="lazy" decoding="async">
-          <?php endforeach; ?>
-        </div>
+        <?php if ($trust_mode === 'awards'): ?>
+          <div class="sx-awards">
+            <?php foreach ($trust_awards as [$file,$alt]): ?>
+              <figure class="sx-awcard"><img src="<?= htmlspecialchars(uploads_url('services/awards/'.$file)) ?>" alt="<?= htmlspecialchars($alt) ?>" title="<?= htmlspecialchars($alt) ?>" loading="lazy" decoding="async"></figure>
+            <?php endforeach; ?>
+          </div>
+        <?php else: ?>
+          <div class="logos">
+            <?php foreach ($trust_logos as [$file,$alt,$h]): ?>
+              <img class="sx-logo" style="height:<?= (int)$h ?>px" src="<?= htmlspecialchars(uploads_url('services/logos/'.$file)) ?>" alt="<?= htmlspecialchars($alt) ?>" loading="lazy" decoding="async">
+            <?php endforeach; ?>
+          </div>
+        <?php endif; ?>
       </div>
     </div>
   </section>
