@@ -101,11 +101,11 @@
 
   /* ---- scrub engine (heavy lerp + dwell) ---- */
   var p = 0, DPR = Math.min(devicePixelRatio || 1, 2);
-  var FULL = 0.34, FADE = 0.40;   // dwell half-width + crossfade width (in segment units)
+  var FULL = 0.36, FADE = 0.20;   // dwell half-width + crossfade width (in segment units) — narrow fade = clean handoff, no overlap
   function draw() {
     var travel = deck.offsetHeight - innerHeight;
     var raw = Math.max(0, Math.min(1, (scrollY - deck.offsetTop) / travel));
-    p += (raw - p) * 0.06;                                   // heavy
+    p += (raw - p) * 0.085;                                  // heavy, but snappier so crossfade resolves fast (no lingering overlap)
     var pos = p * N, active = Math.max(0, Math.min(N - 1, Math.round(pos - 0.5)));
     var t = performance.now() / 1000;
     panels.forEach(function (panel, i) {

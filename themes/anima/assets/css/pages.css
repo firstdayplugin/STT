@@ -2144,7 +2144,7 @@ body.sol-modal-open{overflow:hidden}
 .idc-prose ul,.idc-prose ol{margin:10px 0;padding-left:20px}.idc-prose li{margin:5px 0}
 .idc-prose a{color:#8fc0ff;text-decoration:underline}
 /* staggered reveal */
-.idc-rv{opacity:0;transform:translateY(22px);filter:blur(5px);transition:opacity .7s,transform .7s,filter .7s}
+.idc-rv{opacity:0;transform:translateY(22px);filter:blur(3px);transition:opacity .5s,transform .5s,filter .45s}
 .idc-panel.show .idc-rv{opacity:1;transform:none;filter:none}
 .idc-panel.show .idc-rv.d2{transition-delay:.08s}.idc-panel.show .idc-rv.d3{transition-delay:.18s}
 
