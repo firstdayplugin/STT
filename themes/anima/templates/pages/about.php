@@ -224,8 +224,25 @@ $abhero = aimg('about', 'hero_img', uploads_url('design3/towers-up.jpg'));
           <?php endforeach; ?>
         </div>
         <div class="icv-cards" id="icvCards">
-          <?php foreach ($values as $v): ?>
-            <div class="icv-card"><span class="lb"><?= htmlspecialchars($v['kode'] ?? '') ?></span><div class="t"><?= htmlspecialchars(mb_convert_case($atr($v, 'judul'), MB_CASE_TITLE, 'UTF-8')) ?></div><div class="d"><?= htmlspecialchars($atr($v, 'teks')) ?></div></div>
+          <?php
+          // ICARE value icons (3D glow set). Mapped by value code; falls back to the
+          // letter when a code has no matching icon. uploads/about/value/<kode>.png
+          $icv_icons = ['I','C','A','R','E'];
+          foreach ($values as $v):
+            $v_code = strtoupper(trim((string)($v['kode'] ?? '')));
+            $v_icon = in_array($v_code, $icv_icons, true)
+              ? uploads_url('about/value/'.strtolower($v_code).'.png') : '';
+            $v_title = mb_convert_case($atr($v, 'judul'), MB_CASE_TITLE, 'UTF-8');
+          ?>
+            <div class="icv-card">
+              <?php if ($v_icon): ?>
+                <span class="lb lb-ic"><img src="<?= htmlspecialchars($v_icon) ?>" alt="<?= htmlspecialchars($v_title) ?>" loading="lazy" decoding="async"></span>
+              <?php else: ?>
+                <span class="lb"><?= htmlspecialchars($v_code) ?></span>
+              <?php endif; ?>
+              <div class="t"><?= htmlspecialchars($v_title) ?></div>
+              <div class="d"><?= htmlspecialchars($atr($v, 'teks')) ?></div>
+            </div>
           <?php endforeach; ?>
         </div>
       </div>

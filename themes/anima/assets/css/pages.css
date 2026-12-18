@@ -1362,6 +1362,11 @@ body.sol-modal-open{overflow:hidden}
   box-shadow:0 34px 66px -24px rgba(0,0,0,.9),0 0 0 1px rgba(130,175,255,.35),0 0 30px -6px rgba(90,160,255,.4)}
 .icv-card .lb{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;margin-bottom:12px;
   font:700 15px/1 Inter;color:#bfe0ff;background:linear-gradient(135deg,rgba(90,166,255,.18),rgba(55,201,189,.12));border:1px solid rgba(130,175,255,.3)}
+/* ICARE 3D glow icons: no tile, uniform height, soft glow; let the art breathe. */
+.icv-card .lb-ic{width:auto;height:46px;border:0;background:none;border-radius:0;margin-bottom:14px;overflow:visible}
+.icv-card .lb-ic img{height:100%;width:auto;max-width:72px;object-fit:contain;display:block;
+  filter:drop-shadow(0 6px 14px rgba(40,120,255,.35)) drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.icv-card.on .lb-ic img{filter:drop-shadow(0 8px 18px rgba(70,150,255,.55)) drop-shadow(0 2px 5px rgba(0,0,0,.45))}
 .icv-card .t{font-size:16px;font-weight:700;letter-spacing:-.01em;margin-bottom:7px;color:#eef3fb}
 .icv-card .d{font-size:13px;line-height:1.5;color:#9fb0cc}
 
