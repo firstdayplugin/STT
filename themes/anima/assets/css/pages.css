@@ -3149,8 +3149,9 @@ button.idc-node{background:none;border:0;padding:0;margin:0;font:inherit;color:i
 .svc-deck .svc-deckhead .sx-eye{margin-bottom:10px}
 .svc-deck .svc-deckhead .sx-h2{font-size:clamp(21px,2.5vw,33px);line-height:1.12;padding-bottom:15px;border-bottom:1px solid rgba(120,160,235,.16)}
 @media (min-width:861px){
-  .svc-deck .svc-deckhead{position:absolute;left:clamp(24px,6vw,92px);right:clamp(24px,6vw,92px);top:max(36px,4vh);z-index:6}
-  .svc-deck .sd-panel{align-items:start;padding-top:clamp(132px,18vh,186px)}
+  /* clear the sticky site header (~72px) so the pinned heading isn't cut off on scroll */
+  .svc-deck .svc-deckhead{position:absolute;left:clamp(24px,6vw,92px);right:clamp(24px,6vw,92px);top:max(92px,10vh);z-index:6}
+  .svc-deck .sd-panel{align-items:start;padding-top:clamp(190px,23vh,214px)}
   /* kolom kiri deck dipadatkan supaya tombol "Learn more" tak terpotong di viewport pendek */
   .svc-deck .sd-num{font-size:clamp(40px,4.6vw,70px);margin-bottom:2px}
   .svc-deck .sd-checks{margin-top:13px;gap:9px}
