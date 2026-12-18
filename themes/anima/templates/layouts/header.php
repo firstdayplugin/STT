@@ -196,7 +196,7 @@ $__lang_control = function () use ($__lang_mode, $__gt_src, $__gt_flag) {
     e.preventDefault(); var t = btn.getAttribute('data-gt'); if(t && t !== currentLang()) setLang(t);
   });
   // Lock brand/product names so Google never translates them (even inside sentences).
-  var TOKENS = ['MeshDefend','SATU.AI','SATU AI','ST Analytics','ST Vision','ST Language','SenseTime',
+  var TOKENS = ['MeshDefend','SATU.AI','SATU AI','AI Analytics','AI Vision','Large Language Model','SenseTime',
     'Nutanix','Commvault','Sangfor','Infraon','Fortinet','Cyble','T-Innoware','Veeam','VMware','Broadcom',
     'HYCU','Xeratic','Redis','Rafay','Weka','PowerStore','PowerScale','Dell Technologies','Red Hat','Soca',
     'Sapta Tunas Teknologi'];

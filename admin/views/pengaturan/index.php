@@ -365,7 +365,7 @@ function s($key, $default='') { return htmlspecialchars(get_setting($key, $defau
             <div class="slide-item" style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px">
                 <input type="hidden" name="slide_id[]" value="<?= $slide['id'] ?>">
                 <div class="form-group"><label>Eyebrow / Label kecil <?= $si+1 ?></label>
-                    <input type="text" name="slide_eyebrow[]" class="form-control" value="<?= htmlspecialchars($slide['eyebrow'] ?? '') ?>" placeholder="mis. ST ANALYTICS"></div>
+                    <input type="text" name="slide_eyebrow[]" class="form-control" value="<?= htmlspecialchars($slide['eyebrow'] ?? '') ?>" placeholder="mis. AI ANALYTICS"></div>
                 <div class="form-group"><label>Judul (headline besar)</label>
                     <input type="text" name="slide_judul[]" class="form-control" value="<?= htmlspecialchars($slide['judul']) ?>" placeholder="mis. Predictive Intelligence"></div>
                 <div class="form-group"><label>Deskripsi (paragraf)</label>
@@ -734,7 +734,7 @@ function addSlide() {
     div.className = 'slide-item';
     div.style.cssText = 'background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px';
     div.innerHTML = `<input type="hidden" name="slide_id[]" value="">
-        <div class="form-group"><label>Eyebrow / Label kecil ${n}</label><input type="text" name="slide_eyebrow[]" class="form-control" placeholder="mis. ST ANALYTICS"></div>
+        <div class="form-group"><label>Eyebrow / Label kecil ${n}</label><input type="text" name="slide_eyebrow[]" class="form-control" placeholder="mis. AI ANALYTICS"></div>
         <div class="form-group"><label>Judul (headline besar)</label><input type="text" name="slide_judul[]" class="form-control" placeholder="mis. Predictive Intelligence"></div>
         <div class="form-group"><label>Deskripsi (paragraf)</label><textarea name="slide_desc[]" class="form-control no-wysiwyg" rows="2"></textarea></div>
         <input type="hidden" name="slide_sub[]" value="">
