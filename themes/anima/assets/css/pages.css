@@ -1793,7 +1793,7 @@ body.sol-modal-open{overflow:hidden}
 /* Cap the logo inside the fixed cell (min-*:0 defeats grid min-height:auto so
    compact marks like "intel" can't overflow); identical cells keep them tidy. */
 .sd-logos img{max-width:84%;max-height:62%;width:auto;height:auto;min-width:0;min-height:0;object-fit:contain;filter:brightness(0) invert(1);opacity:.72;transition:filter .3s,opacity .3s}
-.sd-logos .cell:hover{transform:translateY(-4px);border-color:rgba(120,190,255,.5);background:rgba(26,42,80,.8);box-shadow:0 16px 30px -16px rgba(40,110,255,.6)}
+.sd-logos .cell:hover{transform:translateY(-4px);border-color:rgba(160,200,255,.7);background:#fff;box-shadow:0 16px 34px -14px rgba(40,110,255,.7),0 0 0 1px rgba(120,190,255,.35)}
 .sd-logos .cell:hover img{filter:none;opacity:1}
 .sd-cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:14px;font-weight:600;color:#fff;text-decoration:none;
   padding:13px 24px;border-radius:12px;background:linear-gradient(135deg,#2f7be0,#1f5fd0);box-shadow:0 16px 34px -14px rgba(47,123,224,.8);transition:.25s;border:0;cursor:pointer}
