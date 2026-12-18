@@ -110,7 +110,7 @@ include theme_path('templates/layouts/header.php');
         <div class="svl-stage">
           <div class="svl-orings"><span class="r r1"></span><span class="r r2"></span><span class="r r3"></span></div>
           <div class="svl-adot"><i></i></div>
-          <div class="svl-hub"><b>END&ndash;TO&ndash;END</b><span class="lc"><?= htmlspecialchars($gc('hero_core_label', 'Lifecycle')) ?></span><span class="sub"><?= htmlspecialchars($gc('hero_core_sub', '10+ years · 200+ clients')) ?></span></div>
+          <div class="svl-hub"><b>END&ndash;TO&ndash;END</b><span class="lc"><?= htmlspecialchars($gc('hero_core_label', 'Lifecycle')) ?></span><span class="sub"><?= htmlspecialchars($gc('hero_core_sub', '10+ years · 300+ customers')) ?></span></div>
           <?php foreach ($lifecycle as $i => $lab): if ($i > 5) break; [$lx,$ty] = $ring_pos[$i]; ?>
             <div class="svl-node<?= $i === 0 ? ' lit' : '' ?>" style="--i:<?= $i ?>;left:<?= $lx ?>%;top:<?= $ty ?>%"><div class="ic"><svg viewBox="0 0 24 24"><?= $ring_icons[$i % count($ring_icons)] ?></svg></div><div class="n"><?= htmlspecialchars($lab) ?></div></div>
           <?php endforeach; ?>
@@ -129,9 +129,9 @@ include theme_path('templates/layouts/header.php');
     <div class="sx-wrap">
       <div class="sx-stats">
         <div class="sx-stat"><b><?= htmlspecialchars($gc('stat1_n','10+')) ?></b><span><?= htmlspecialchars($gc('stat1_l','Years of experience')) ?></span></div>
-        <div class="sx-stat"><b><?= htmlspecialchars($gc('stat2_n','200+')) ?></b><span><?= htmlspecialchars($gc('stat2_l','Enterprise clients')) ?></span></div>
+        <div class="sx-stat"><b><?= htmlspecialchars($gc('stat2_n','300+')) ?></b><span><?= htmlspecialchars($gc('stat2_l','Customers')) ?></span></div>
         <div class="sx-stat"><b><?= htmlspecialchars($gc('stat3_n','425+')) ?></b><span><?= htmlspecialchars($gc('stat3_l','Projects delivered')) ?></span></div>
-        <div class="sx-stat"><b><?= htmlspecialchars($gc('stat4_n','Professional')) ?></b><span><?= htmlspecialchars($gc('stat4_l','Certified expert')) ?></span></div>
+        <div class="sx-stat"><b><?= htmlspecialchars($gc('stat4_n','~200')) ?></b><span><?= htmlspecialchars($gc('stat4_l','Professionals')) ?></span></div>
       </div>
       <div class="sx-trust<?= $trust_mode === 'awards' ? ' sx-trust-aw' : '' ?>">
         <span class="lab"><?= htmlspecialchars(t('trusted_by','Trusted by')) ?></span>

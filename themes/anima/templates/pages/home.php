@@ -177,7 +177,7 @@ include theme_path('templates/layouts/header.php');
   <div class="tfi-pin">
     <div class="tfi-stage" id="tfiStage">
       <div class="tfi-media" id="tfiMedia">
-        <?php for ($i = 1; $i <= 4; $i++): $pfi = aimg('home', "pf_img{$i}", ''); ?>
+        <?php for ($i = 1; $i <= 6; $i++): $pfi = aimg('home', "pf_img{$i}", ''); ?>
         <div class="tfi-img<?= $i === 1 ? ' on' : '' ?>" data-i="<?= $i - 1 ?>"<?= $pfi !== '' ? ' style="background-image:url(' . htmlspecialchars($pfi) . ')"' : '' ?>></div>
         <?php endfor; ?>
         <div class="tfi-media-ov"></div>
@@ -192,6 +192,8 @@ include theme_path('templates/layouts/header.php');
           <div class="tfi-item dim" data-i="1"><h3><b><?= hc('pf2_num') ?></b> <?= hc('pf2_label') ?></h3><div class="tfi-d"><?= hc('pf2_desc') ?></div></div>
           <div class="tfi-item dim" data-i="2"><h3><b><?= hc('pf3_num') ?></b> <?= hc('pf3_label') ?></h3><div class="tfi-d"><?= hc('pf3_desc') ?></div></div>
           <div class="tfi-item dim" data-i="3"><h3><b><?= hc('pf4_num') ?></b> <?= hc('pf4_label') ?></h3><div class="tfi-d"><?= hc('pf4_desc') ?></div></div>
+          <div class="tfi-item dim" data-i="4"><h3><b><?= hc('pf5_num') ?></b> <?= hc('pf5_label') ?></h3><div class="tfi-d"><?= hc('pf5_desc') ?></div></div>
+          <div class="tfi-item dim" data-i="5"><h3><b><?= hc('pf6_num') ?></b> <?= hc('pf6_label') ?></h3><div class="tfi-d"><?= hc('pf6_desc') ?></div></div>
           </div>
       </div>
     </div>
