@@ -3030,8 +3030,14 @@ button.idc-node{background:none;border:0;padding:0;margin:0;font:inherit;color:i
 /* Trusted by — customer AWARD photos on blue cards (blue matched to brand tokens). */
 .sx-trust-aw{flex-direction:column;align-items:stretch;gap:clamp(18px,2.4vw,26px)}
 .sx-trust-aw .lab{align-self:flex-start}
-.sx-awards{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.3vw,18px)}
-.sx-awcard{margin:0;min-width:0;min-height:0;aspect-ratio:4/3;display:grid;place-items:center;padding:clamp(14px,1.5vw,20px);border-radius:15px;overflow:hidden;
+/* elegant right→left auto-slider (seamless: cards duplicated in markup) */
+.sx-awmarquee{position:relative;width:100%;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.sx-awtrack{display:flex;gap:clamp(12px,1.3vw,18px);width:max-content;will-change:transform;animation:sxawslide 60s linear infinite}
+.sx-awmarquee:hover .sx-awtrack{animation-play-state:paused}
+@keyframes sxawslide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.sx-awcard{flex:0 0 auto;width:clamp(208px,21vw,258px);margin:0;min-width:0;min-height:0;aspect-ratio:4/3;display:grid;place-items:center;padding:clamp(14px,1.5vw,20px);border-radius:15px;overflow:hidden;
   background:linear-gradient(150deg,#2f84ef 0%,#2478E0 34%,#1B63C7 70%,#154FA6 100%);
   border:1px solid rgba(150,195,255,.32);
   box-shadow:0 18px 40px -22px rgba(14,52,118,.95),inset 0 1px 0 rgba(255,255,255,.16);
@@ -3101,12 +3107,12 @@ button.idc-node{background:none;border:0;padding:0;margin:0;font:inherit;color:i
   .svl-right{margin-top:10px}.svl-stage{width:min(420px,78vw)}.svl-caps{width:min(420px,88vw)}
   .sx-stats{grid-template-columns:1fr 1fr}
   .sx-trust{flex-direction:column;align-items:flex-start;gap:18px}.sx-trust .logos{flex-wrap:wrap;justify-content:flex-start;gap:26px}
-  .sx-awards{grid-template-columns:repeat(3,1fr)}
   .sx-diagram{grid-template-columns:1fr;gap:20px}.sx-conn{display:none}.sx-hub2{margin:4px auto}
   .sx-benes{grid-template-columns:1fr 1fr}
   .sx-bgrid{grid-template-columns:1fr}
 }
-@media (max-width:560px){ .sx-awards{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:560px){ .sx-awcard{width:clamp(166px,52vw,210px)} .sx-awtrack{animation-duration:42s} }
+@media (prefers-reduced-motion:reduce){ .sx-awtrack{animation:none;transform:none} .sx-awmarquee{overflow-x:auto} }
 
 /* Services deck (.svc-deck) — right panel becomes a "How we deliver" card (scoped; Solutions deck untouched) */
 .svc-deck .sd-media.sd-how{height:auto;min-height:min(52vh,420px);border-radius:24px;overflow:visible;padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;justify-content:center;

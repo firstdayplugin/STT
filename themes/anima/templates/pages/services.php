@@ -136,10 +136,12 @@ include theme_path('templates/layouts/header.php');
       <div class="sx-trust<?= $trust_mode === 'awards' ? ' sx-trust-aw' : '' ?>">
         <span class="lab"><?= htmlspecialchars(t('trusted_by','Trusted by')) ?></span>
         <?php if ($trust_mode === 'awards'): ?>
-          <div class="sx-awards">
-            <?php foreach ($trust_awards as [$file,$alt]): ?>
-              <figure class="sx-awcard"><img src="<?= htmlspecialchars(uploads_url('services/awards/'.$file)) ?>" alt="<?= htmlspecialchars($alt) ?>" title="<?= htmlspecialchars($alt) ?>" loading="lazy" decoding="async"></figure>
-            <?php endforeach; ?>
+          <div class="sx-awmarquee" aria-label="Customer awards">
+            <div class="sx-awtrack">
+              <?php for ($dup = 0; $dup < 2; $dup++): foreach ($trust_awards as [$file,$alt]): ?>
+                <figure class="sx-awcard"<?= $dup ? ' aria-hidden="true"' : '' ?>><img src="<?= htmlspecialchars(uploads_url('services/awards/'.$file)) ?>" alt="<?= $dup ? '' : htmlspecialchars($alt) ?>" title="<?= htmlspecialchars($alt) ?>" loading="lazy" decoding="async"></figure>
+              <?php endforeach; endfor; ?>
+            </div>
           </div>
         <?php else: ?>
           <div class="logos">
