@@ -2157,7 +2157,7 @@ body.sol-modal-open{overflow:hidden}
 .idc-dot{width:74px;height:74px;margin:0 auto;border-radius:19px;display:grid;place-items:center;color:#9fd0ff;
   background:linear-gradient(160deg,rgba(28,44,86,.95),rgba(13,22,48,.92));border:1px solid rgba(120,170,255,.4);
   box-shadow:0 16px 34px -12px rgba(0,12,45,.9),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .35s,box-shadow .35s,border-color .35s,color .35s}
-.idc-dot svg{width:33px;height:33px;stroke:currentColor;fill:none;stroke-width:1.7}
+.idc-dot svg{width:33px;height:33px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .idc-dot img{width:38px;height:38px;object-fit:contain}
 .idc-lb{display:block;margin-top:11px;font-size:13.5px;font-weight:700;color:#c4d6f4;line-height:1.28}
 .idc-node:hover .idc-dot{transform:translateY(-3px);border-color:rgba(120,200,255,.85);color:#e6f2ff;
