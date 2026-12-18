@@ -57,7 +57,7 @@
       var n = e.target.closest ? e.target.closest('.idc-node.has-detail') : null;
       if (n) { e.preventDefault(); open(n); }
     });
-    modal.addEventListener('click', function (e) { if (e.target.hasAttribute('data-idc-close')) close(); });
+    modal.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-idc-close]')) close(); });
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
   })();
 
