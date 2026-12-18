@@ -83,7 +83,7 @@ $__lang_control = function () use ($__lang_mode, $__gt_src, $__gt_flag) {
       ?>
         <?php if ($kids): ?>
           <div class="has-sub">
-            <a href="<?= htmlspecialchars($mi['url']) ?>"<?= $tgt ?>><?= htmlspecialchars($__mlabel($mi)) ?> <svg class="caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
+            <a href="<?= htmlspecialchars($mi['url']) ?>"<?= $tgt ?> translate="no" class="notranslate"><?= htmlspecialchars($__mlabel($mi)) ?> <svg class="caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
             <div class="submenu">
               <?php foreach ($kids as $ck): $ctgt = (($ck['target'] ?? '_self') === '_blank') ? ' target="_blank" rel="noopener"' : ''; ?>
                 <a href="<?= htmlspecialchars($ck['url']) ?>"<?= $ctgt ?> translate="no" class="notranslate"><?= htmlspecialchars($__mlabel($ck)) ?></a>
@@ -91,13 +91,13 @@ $__lang_control = function () use ($__lang_mode, $__gt_src, $__gt_flag) {
             </div>
           </div>
         <?php else: ?>
-          <a href="<?= htmlspecialchars($mi['url']) ?>"<?= $tgt ?>><?= htmlspecialchars($__mlabel($mi)) ?></a>
+          <a href="<?= htmlspecialchars($mi['url']) ?>"<?= $tgt ?> translate="no" class="notranslate"><?= htmlspecialchars($__mlabel($mi)) ?></a>
         <?php endif; ?>
       <?php endforeach; ?>
     </div>
     <div class="nav-right">
       <?= $__lang_control() ?>
-      <a class="btn btn-primary" href="<?= url('contact-us') ?>"><?= htmlspecialchars(function_exists('t') ? t('contact_us', 'Contact Us') : 'Contact Us') ?></a>
+      <a class="btn btn-primary notranslate" translate="no" href="<?= url('contact-us') ?>"><?= htmlspecialchars(function_exists('t') ? t('contact_us', 'Contact Us') : 'Contact Us') ?></a>
     </div>
     <button class="hamb" aria-label="Menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </nav>
@@ -113,12 +113,12 @@ $__lang_control = function () use ($__lang_mode, $__gt_src, $__gt_flag) {
   <nav class="mnav-list">
     <?php foreach ($__nav as $mi): if ($__is_contact($mi)) continue;
       $mkids = $mi['children'] ?? []; ?>
-      <a href="<?= htmlspecialchars($mi['url']) ?>"><?= htmlspecialchars($__mlabel($mi)) ?></a>
+      <a href="<?= htmlspecialchars($mi['url']) ?>" translate="no" class="notranslate"><?= htmlspecialchars($__mlabel($mi)) ?></a>
       <?php foreach ($mkids as $ck): ?>
         <a class="mnav-sub notranslate" translate="no" href="<?= htmlspecialchars($ck['url']) ?>"><?= htmlspecialchars($__mlabel($ck)) ?></a>
       <?php endforeach; ?>
     <?php endforeach; ?>
-    <a class="btn btn-primary mnav-cta" href="<?= url('contact-us') ?>"><?= htmlspecialchars(function_exists('t') ? t('contact_us', 'Contact Us') : 'Contact Us') ?></a>
+    <a class="btn btn-primary mnav-cta notranslate" translate="no" href="<?= url('contact-us') ?>"><?= htmlspecialchars(function_exists('t') ? t('contact_us', 'Contact Us') : 'Contact Us') ?></a>
   </nav>
 </aside>
 <?php if ($__lang_mode === 'gtranslate'): ?>

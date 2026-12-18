@@ -211,7 +211,7 @@ $abhero = aimg('about', 'hero_img', uploads_url('design3/towers-up.jpg'));
        (wireframe + corner ticks) stay readable; scrolling wires each value card in
        one-by-one via a drawing cable, with the active letter lit. Motion in
        aboutvalue.js; collapses to a static stack on mobile. CMS: about_items 'value'. -->
-  <section class="icv-wrap" id="icvWrap" aria-label="Our Value — ICARE">
+  <section class="icv-wrap notranslate" id="icvWrap" translate="no" aria-label="Our Value — ICARE">
     <div class="icv-pin">
       <div class="icv-inner">
         <canvas class="icv-net" id="icvNet" aria-hidden="true"></canvas>
