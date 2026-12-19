@@ -22,7 +22,11 @@
     }, { passive: true });
   }
 
-  var items = [].slice.call(document.querySelectorAll('.wn-item'));
+  // The wide lead card is NOT part of the 3-up grid — keep it out of the per-page count
+  // so the grid always renders complete rows (it used to eat one of the PER slots, leaving
+  // the grid one card short on page 1).
+  var lead = document.querySelector('.wn-lead.wn-item');
+  var items = [].slice.call(document.querySelectorAll('.wn-card.wn-item'));
   var tabs = [].slice.call(document.querySelectorAll('.wn-tab'));
   var search = document.getElementById('wnSearch');
   var yearSel = document.getElementById('wnYear');
@@ -100,9 +104,13 @@
     if (state.page > total) state.page = total;
     if (state.page < 1) state.page = 1;
     var start = (state.page - 1) * PER, end = start + PER, vis = [];
+    // Lead card: page 1 only, and only while it still matches the active filter.
+    var leadOn = !!(lead && state.page === 1 && isMatch(lead));
+    if (lead) lead.style.display = leadOn ? '' : 'none';
+    if (leadOn) vis.push(lead);
     items.forEach(function (it) { it.style.display = 'none'; });
     matching.forEach(function (it, i) { if (i >= start && i < end) { it.style.display = ''; vis.push(it); } });
-    if (empty) empty.hidden = matching.length > 0;
+    if (empty) empty.hidden = (matching.length > 0) || leadOn;
     renderPager(total, state.page);
     animateIn(vis);
     if (scroll) scrollToList();
