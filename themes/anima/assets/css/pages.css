@@ -311,6 +311,21 @@ table.tier tr.grp td{background:var(--bg-soft);font-family:'Space Grotesk',sans-
 .bl-prose figure img{margin:0 auto 10px}
 .bl-prose figure.alignleft,.bl-prose figure.alignright{float:none}
 .bl-prose figcaption{font-size:13px;color:var(--dim,#7A8798);text-align:center;margin-top:2px}
+/* Article prose rhythm — headings, numbered lists and bold lead-ins were unstyled, so
+   sub-headings and list-item titles ran straight into the body text. Give every block a
+   clear top gap, and lift a bold lead-in at the start of a list item onto its own line. */
+.bl-prose h3{color:var(--blue-ink);font-size:clamp(17px,1.7vw,20px);font-weight:800;margin:30px 0 10px;line-height:1.35}
+.bl-prose h4{color:var(--blue-ink);font-size:clamp(16px,1.4vw,18px);font-weight:700;margin:24px 0 8px;line-height:1.4}
+.bl-prose h2+*,.bl-prose h3+*,.bl-prose h4+*{margin-top:0}
+.bl-prose ol{margin:0 0 20px;padding-left:24px;color:var(--ink-2);line-height:1.9}
+.bl-prose ol>li{margin-bottom:16px}
+.bl-prose ul>li{margin-bottom:8px}
+.bl-prose li{margin-bottom:10px}
+.bl-prose li::marker{color:var(--blue);font-weight:700}
+.bl-prose li>p{margin:0 0 8px}
+.bl-prose li>strong:first-child,.bl-prose li>b:first-child{display:block;margin:0 0 4px;color:var(--blue-ink);font-weight:800}
+.bl-prose blockquote{margin:0 0 20px;padding:12px 20px;border-left:3px solid var(--blue);background:rgba(53,123,224,.05);border-radius:0 10px 10px 0;color:var(--ink-2)}
+.bl-prose h2:first-child,.bl-prose h3:first-child,.bl-prose h4:first-child,.bl-prose p:first-child{margin-top:0}
 .bl-tags-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
 .bl-back{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-weight:600;font-size:14px;margin-top:22px}
 .bl-back svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none}
