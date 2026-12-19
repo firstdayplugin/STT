@@ -91,7 +91,7 @@ if (strpos($hero_title_raw, '[') !== false) {
       <canvas class="scn-net" id="solNet" aria-hidden="true"></canvas>
       <div class="scn-copy" id="solCopy">
         <?php if (trim((string)$c('hero_eyebrow', '')) !== ''): ?><div class="scn-eyebrow"><?= htmlspecialchars($c('hero_eyebrow', 'Enterprise Solution Provider')) ?></div><?php endif; ?>
-        <h1 class="scn-title"><?= $hero_title ?></h1>
+        <h1 class="scn-title notranslate" translate="no" data-idhtml="<?= htmlspecialchars('Solusi <span class="b">Kami</span>', ENT_QUOTES) ?>"><?= $hero_title ?></h1>
       </div>
       <div class="scn-arena" id="solArena">
         <div class="scn-core" id="solCore"><span class="orb"></span><span class="ring"></span><span class="ring"></span><span class="ring"></span><div class="lbl"><img class="mk" src="<?= htmlspecialchars($mark_glow) ?>" alt="STT"></div></div>

@@ -99,8 +99,8 @@ include theme_path('templates/layouts/header.php');
     <div class="svc-split">
       <div class="svc-copy" id="svcCopy">
         <?php if (trim((string)$T('eyebrow')) !== ''): ?><div class="svc-eye"><?= htmlspecialchars($T('eyebrow')) ?></div><?php endif; ?>
-        <h1 class="svc-title"><?= $svc_headline ?></h1>
-        <?php if (trim(strip_tags((string)$svc_lead)) !== ''): ?><p class="svc-lead"><?= pt($svc_lead) ?></p><?php endif; ?>
+        <h1 class="svc-title notranslate" translate="no" data-idhtml="<?= htmlspecialchars('<span class="b">Layanan</span>', ENT_QUOTES) ?>"><?= $svc_headline ?></h1>
+        <?php if (trim(strip_tags((string)$svc_lead)) !== ''): ?><p class="svc-lead notranslate" translate="no" data-idhtml="<?= htmlspecialchars('Kami menilai, merancang, membangun, mengamankan, menjalankan, dan mengoptimalkan infrastruktur IT enterprise serta operasi keamanan siber Anda — menghadirkan solusi menyeluruh dan layanan terkelola yang menjaga bisnis Anda tetap aman, tangguh, dan siap bertumbuh.', ENT_QUOTES) ?>"><?= pt($svc_lead) ?></p><?php endif; ?>
         <div class="svc-cta">
           <a class="svc-btn svc-btn-p" href="#sdWrap"><?= htmlspecialchars(t('explore_services', 'Explore Services')) ?> <?= $arrow ?></a>
           <a class="svc-btn svc-btn-g" href="<?= htmlspecialchars(url('contact-us')) ?>"><?= htmlspecialchars(t('talk_to_expert', 'Talk to an Expert')) ?></a>

@@ -109,9 +109,9 @@ $maps_dir   = $address !== '' ? 'https://www.google.com/maps/dir/?api=1&destinat
     <span class="cu-au cu-au1" aria-hidden="true"></span><span class="cu-au cu-au2" aria-hidden="true"></span>
     <div class="cu-hero-in">
       <div class="cu-eye"><?= $txt($cc('hero_eyebrow', 'Contact Us')) ?></div>
-      <h1><?= $txt($cc('hero_title', "Let's build")) ?> <span class="g"><?= $txt($cc('hero_title2', "what's next.")) ?></span></h1>
+      <h1 class="notranslate" translate="no" data-idhtml="<?= htmlspecialchars('Mari wujudkan <span class="g">langkah berikutnya.</span>', ENT_QUOTES) ?>"><?= $txt($cc('hero_title', "Let's build")) ?> <span class="g"><?= $txt($cc('hero_title2', "what's next.")) ?></span></h1>
       <?php $hs = trim(strip_tags((string)$cc('hero_sub', 'Have a question or an IT challenge to solve? Our team is ready to help — reach out and we will get back to you fast.'))); if ($hs !== ''): ?>
-      <p><?= $txt($cc('hero_sub', 'Have a question or an IT challenge to solve? Our team is ready to help — reach out and we will get back to you fast.')) ?></p>
+      <p class="notranslate" translate="no" data-idhtml="<?= htmlspecialchars('Punya pertanyaan atau tantangan IT yang perlu diselesaikan? Tim kami siap membantu — hubungi kami dan kami akan segera merespons.', ENT_QUOTES) ?>"><?= $txt($cc('hero_sub', 'Have a question or an IT challenge to solve? Our team is ready to help — reach out and we will get back to you fast.')) ?></p>
       <?php endif; ?>
       <div class="cu-scue"><?= htmlspecialchars(t('scroll', 'Scroll')) ?></div>
     </div>

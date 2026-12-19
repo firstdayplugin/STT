@@ -220,11 +220,25 @@ $__lang_control = function () use ($__lang_mode, $__gt_src, $__gt_flag) {
     }
   }
   function runLock(){ try { lockBrands(document.querySelector('main')||document.body); } catch(e){} }
-  function boot(){ paint(); runLock(); killBanner(); }
+  // Hand-written Indonesian for curated headlines/leads. Both the English default and the
+  // Indonesian are marked notranslate, so Google never touches either — we swap by chosen
+  // language instead, which avoids the machine-translation spacing/wrapping glitches.
+  function swapHand(){
+    try {
+      var id = (currentLang() === 'id'), els = document.querySelectorAll('[data-idhtml]');
+      for (var i=0;i<els.length;i++){
+        var el = els[i], en = el.getAttribute('data-enhtml');
+        if (en === null){ en = el.innerHTML; el.setAttribute('data-enhtml', en); }
+        var want = id ? (el.getAttribute('data-idhtml') || en) : en;
+        if (el.innerHTML !== want) el.innerHTML = want;
+      }
+    } catch(e){}
+  }
+  function boot(){ paint(); swapHand(); runLock(); killBanner(); }
   if (document.readyState !== 'loading') boot(); else document.addEventListener('DOMContentLoaded', boot);
   // Re-run after JS-injected content (prism captions, orbit, hero) is built.
-  addEventListener('load', function(){ runLock(); killBanner(); });
-  setTimeout(runLock, 700); setTimeout(runLock, 1600);
+  addEventListener('load', function(){ swapHand(); runLock(); killBanner(); });
+  setTimeout(swapHand, 400); setTimeout(runLock, 700); setTimeout(runLock, 1600);
   // The banner iframe is injected asynchronously by Google — hunt it down and keep the page pinned to top.
   setInterval(killBanner, 300);
   // Belt-and-braces: watch the DOM so the banner is hidden the instant Google adds it.

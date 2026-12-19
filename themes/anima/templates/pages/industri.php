@@ -66,7 +66,7 @@ $IND_FALLBACK = ['#2f7be0', [], '<path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 1
     <span class="ind2-au ind2-au1" aria-hidden="true"></span><span class="ind2-au ind2-au2" aria-hidden="true"></span>
     <div class="ind2-hero-in">
       <div class="ind2-eye"><?= htmlspecialchars($c('title', 'Our Industries')) ?></div>
-      <h1><?= htmlspecialchars($c('hero_h1', 'Built for every')) ?> <span class="g"><?= htmlspecialchars($c('hero_h2', 'sector you serve.')) ?></span></h1>
+      <h1 class="notranslate" translate="no" data-idhtml="<?= htmlspecialchars('Dirancang untuk setiap <span class="g">sektor yang Anda layani.</span>', ENT_QUOTES) ?>"><?= htmlspecialchars($c('hero_h1', 'Built for every')) ?> <span class="g"><?= htmlspecialchars($c('hero_h2', 'sector you serve.')) ?></span></h1>
       <?php if (trim(strip_tags((string)$c('lead', ''))) !== ''): ?><p><?= $c('lead', '') ?></p><?php endif; ?>
     </div>
   </section>

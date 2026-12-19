@@ -85,8 +85,8 @@ $abhero = aimg('about', 'hero_img', uploads_url('design3/towers-up.jpg'));
   <section class="abh" id="abhero" aria-label="Enterprise infrastructure and security">
     <svg class="abh-links" id="abhLinks" aria-hidden="true"></svg>
     <div class="abh-copy">
-      <h1><?= ac('about', 'hero_title') ?: 'Welcome to Sapta Tunas Teknologi' ?></h1>
-      <p><?= ac('about', 'hero_sub') ?: 'Established in 2015, we are leading Enterprise Solution provider dedicated to advancing business technology Solutions and Services in Indonesia.' ?></p>
+      <h1 class="notranslate" translate="no" data-idhtml="<?= htmlspecialchars('Selamat datang di Sapta Tunas Teknologi', ENT_QUOTES) ?>"><?= ac('about', 'hero_title') ?: 'Welcome to Sapta Tunas Teknologi' ?></h1>
+      <p class="notranslate" translate="no" data-idhtml="<?= htmlspecialchars('Berdiri sejak 2015, kami adalah penyedia Enterprise Solution terkemuka yang berdedikasi memajukan Solusi dan Layanan teknologi bisnis di Indonesia.', ENT_QUOTES) ?>"><?= ac('about', 'hero_sub') ?: 'Established in 2015, we are leading Enterprise Solution provider dedicated to advancing business technology Solutions and Services in Indonesia.' ?></p>
     </div>
     <div class="abh-stage" id="abhStage">
       <?php foreach ($abh_boxes as $b): list($k, $label, $img, $parent, $lx, $ty, $sz) = $b; ?>

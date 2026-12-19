@@ -59,8 +59,8 @@ $icCal   = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
     <span class="cx-au cx-au1" aria-hidden="true"></span><span class="cx-au cx-au2" aria-hidden="true"></span>
     <div class="cx-hero-in">
       <span class="cx-badge"><span class="dot"></span> <?= $c('badge', "We&rsquo;re hiring") ?></span>
-      <h1><?= $txt($c('title', 'Build the future with us.')) ?><br><span class="g"><?= $txt($c('title2', 'Grow your career at Sapta Tunas Teknologi')) ?></span></h1>
-      <?php $lead = trim(strip_tags((string)$c('lead', $lead_default))); if ($lead !== ''): ?><p><?= $txt($c('lead', $lead_default)) ?></p><?php endif; ?>
+      <h1 class="notranslate" translate="no" data-idhtml="<?= htmlspecialchars('Bangun masa depan bersama kami.<br><span class="g">Kembangkan karier Anda di Sapta Tunas Teknologi</span>', ENT_QUOTES) ?>"><?= $txt($c('title', 'Build the future with us.')) ?><br><span class="g"><?= $txt($c('title2', 'Grow your career at Sapta Tunas Teknologi')) ?></span></h1>
+      <?php $lead = trim(strip_tags((string)$c('lead', $lead_default))); if ($lead !== ''): ?><p class="notranslate" translate="no" data-idhtml="<?= htmlspecialchars("Jadilah bagian dari tim yang menghadirkan solusi teknologi inovatif untuk tantangan bisnis modern. Di Sapta Tunas Teknologi, Anda akan bekerja dalam lingkungan kolaboratif yang mendorong pembelajaran, dengan peluang nyata untuk pertumbuhan pribadi maupun profesional.", ENT_QUOTES) ?>"><?= $txt($c('lead', $lead_default)) ?></p><?php endif; ?>
       <div class="cx-cta">
         <a class="cx-btn cx-btn-p" href="#cx-jobs"><?= htmlspecialchars(t('view_open_roles', 'View open roles')) ?> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
         <a class="cx-btn cx-btn-g" href="<?= htmlspecialchars(url('contact-us')) ?>"><?= htmlspecialchars(t('talk_to_team', 'Talk to our team')) ?></a>
