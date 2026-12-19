@@ -90,7 +90,7 @@ if (strpos($hero_title_raw, '[') !== false) {
     <section class="scn" id="solHero" aria-label="<?= htmlspecialchars(strip_tags($c('title', 'Our Solutions'))) ?>">
       <canvas class="scn-net" id="solNet" aria-hidden="true"></canvas>
       <div class="scn-copy" id="solCopy">
-        <?php if (trim((string)$c('hero_eyebrow', '')) !== ''): ?><div class="scn-eyebrow"><?= htmlspecialchars($c('hero_eyebrow', 'Enterprise Solution Provider')) ?></div><?php endif; ?>
+        <?php if (trim((string)$c('hero_eyebrow', '')) !== ''): ?><div class="scn-eyebrow notranslate" translate="no"><?= htmlspecialchars($c('hero_eyebrow', 'Enterprise Solution Provider')) ?></div><?php endif; ?>
         <h1 class="scn-title notranslate" translate="no" data-idhtml="<?= htmlspecialchars('Solusi <span class="b">Kami</span>', ENT_QUOTES) ?>"><?= $hero_title ?></h1>
       </div>
       <div class="scn-arena" id="solArena">

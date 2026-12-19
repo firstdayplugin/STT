@@ -267,7 +267,7 @@ $abhero = aimg('about', 'hero_img', uploads_url('design3/towers-up.jpg'));
     <div class="aw-pin">
       <div class="aw-glow" aria-hidden="true"></div>
       <div class="aw-head">
-        <div class="aw-eyebrow">Hall of Fame</div>
+        <div class="aw-eyebrow notranslate" translate="no">Hall of Fame</div>
         <h2 class="aw-title notranslate" translate="no">A Decade of <span class="hl">Recognition</span></h2>
         <div class="aw-stat"><b><?= $awn ?>+</b><span>awards &amp; recognitions</span></div>
       </div>

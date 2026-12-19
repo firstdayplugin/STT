@@ -68,7 +68,7 @@ $clock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
   <!-- Cinematic cover = latest article -->
   <section class="wn-cover">
     <div class="wn-cover-img"<?= !empty($featured['gambar_utama']) ? ' style="background-image:url(' . htmlspecialchars($img($featured['gambar_utama'])) . ')"' : ' style="background-image:' . htmlspecialchars($grad($fid)) . '"' ?> aria-hidden="true"></div>
-    <div class="wn-cover-eye"><?= ac('blog', 'hero_eyebrow') ?: 'What&rsquo;s New' ?></div>
+    <div class="wn-cover-eye notranslate" translate="no"><?= ac('blog', 'hero_eyebrow') ?: 'What&rsquo;s New' ?></div>
     <div class="wn-cover-in">
       <div class="wn-cover-meta">
         <?php if (!empty($featured['kategori'])): ?><span class="wn-chip wn-chip-grad"><?= htmlspecialchars($featured['kategori']) ?></span><?php endif; ?>
