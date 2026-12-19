@@ -97,7 +97,14 @@ $icCal   = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
         <?php foreach ($jobs as $j):
           $title = tr_field('career', (int)$j['id'], 'judul', $j['judul']);
           $jenj  = tr_field('career', (int)$j['id'], 'jenjang', $j['jenjang'] ?? '');
-          $s = strtolower(trim(html_entity_decode(strip_tags($title . ' ' . ($j['role'] ?? '') . ' ' . ($j['lokasi'] ?? '') . ' ' . $jenj . ' ' . ($j['pengalaman'] ?? '')), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+          // Search index: title + role + location + level + experience PLUS the full job
+          // body (responsibilities / requirements / description) so skills & keywords are
+          // searchable, not just the role name.
+          $jresp = tr_field('career', (int)$j['id'], 'responsibilities', $j['responsibilities'] ?? '');
+          $jreq  = tr_field('career', (int)$j['id'], 'requirements', $j['requirements'] ?? '');
+          $jdesc = tr_field('career', (int)$j['id'], 'deskripsi', $j['deskripsi'] ?? '');
+          $s = strtolower(trim(html_entity_decode(strip_tags($title . ' ' . ($j['role'] ?? '') . ' ' . ($j['lokasi'] ?? '') . ' ' . $jenj . ' ' . ($j['pengalaman'] ?? '') . ' ' . $jresp . ' ' . $jreq . ' ' . $jdesc), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+          $s = preg_replace('/\s+/u', ' ', $s);
         ?>
         <a class="cx-job reveal" href="<?= url('career/' . $j['slug']) ?>" data-role="<?= htmlspecialchars((string)($j['role'] ?? '')) ?>" data-loc="<?= htmlspecialchars((string)($j['lokasi'] ?? '')) ?>" data-s="<?= htmlspecialchars($s, ENT_QUOTES) ?>">
           <div class="cx-job-main">

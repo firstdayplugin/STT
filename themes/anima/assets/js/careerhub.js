@@ -63,12 +63,25 @@
     if (search && search.value.trim()) p.push('q=' + encodeURIComponent(search.value.trim()));
     try { history.replaceState(null, '', location.pathname + (p.length ? '?' + p.join('&') : '')); } catch (e) {}
   }
+  // Match the query against the English search index (data-s: title, role, location,
+  // level, experience + the full job body — responsibilities/requirements/description)
+  // AND the card's currently rendered text. Reading the live text means that when the
+  // page is shown in Indonesian (Google-translated), the translated role/title/location
+  // is searchable too — so the box works in both languages. Multi-word queries match
+  // when every word is found (AND), in any field.
+  function qmatch(it, q) {
+    if (!q) return true;
+    var hay = ((it.getAttribute('data-s') || '') + ' ' + (it.textContent || '')).toLowerCase();
+    var toks = q.split(/\s+/);
+    for (var i = 0; i < toks.length; i++) { if (toks[i] && hay.indexOf(toks[i]) < 0) return false; }
+    return true;
+  }
   function apply() {
     var shown = 0;
     jobs.forEach(function (it) {
       var ok = (!state.role || it.getAttribute('data-role') === state.role)
         && (!state.loc || it.getAttribute('data-loc') === state.loc)
-        && (!state.q || (it.getAttribute('data-s') || '').indexOf(state.q) >= 0);
+        && qmatch(it, state.q);
       it.style.display = ok ? '' : 'none';
       if (ok) { shown++; it.classList.add('in'); }
     });
