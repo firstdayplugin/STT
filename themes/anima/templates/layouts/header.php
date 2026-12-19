@@ -234,16 +234,70 @@ $__lang_control = function () use ($__lang_mode, $__gt_src, $__gt_flag) {
       }
     } catch(e){}
   }
-  function boot(){ paint(); swapHand(); runLock(); killBanner(); }
+  // Google drops the whitespace on either side of a notranslate brand span when it sits
+  // mid-sentence, gluing it to the neighbouring word or period (e.g. "di sini.Sapta",
+  // "DiSapta Tunas TeknologiAnda"). After translation we walk to the nearest real text node
+  // across any <font> wrappers Google injects, and slip a single space back in at the edge
+  // only when it's actually missing. Idempotent: the inserted space makes the next pass skip.
+  function deepText(node, last){
+    if (node.nodeType===3) return (node.nodeValue && node.nodeValue.length) ? node : null;
+    if (node.nodeType!==1) return null;
+    var k = node.childNodes;
+    if (last){ for (var i=k.length-1;i>=0;i--){ var r=deepText(k[i],true); if(r) return r; } }
+    else     { for (var j=0;j<k.length;j++){ var s=deepText(k[j],false); if(s) return s; } }
+    return null;
+  }
+  function edgeText(sp, forward){
+    var n = forward ? sp.nextSibling : sp.previousSibling;
+    while (n){
+      if (n.nodeType===3 && n.nodeValue.length) return n;
+      if (n.nodeType===1){ var r = deepText(n, !forward); if (r) return r; }
+      n = forward ? n.nextSibling : n.previousSibling;
+    }
+    return null;
+  }
+  var WORDL = /[0-9A-Za-z\u00C0-\u024F]/;
+  function fixSpacing(){
+    try {
+      var sps = document.querySelectorAll('main span[translate="no"]');
+      for (var i=0;i<sps.length;i++){
+        var sp = sps[i];
+        if (sp.hasAttribute('data-idhtml')) continue;
+        // BEFORE: add a space if the preceding text ends with a word char or sentence punctuation.
+        var ps = sp.previousSibling;
+        if (!(ps && ps.nodeType===3 && /\s$/.test(ps.nodeValue))){
+          var p = edgeText(sp, false);
+          if (p && !/\s$/.test(p.nodeValue) && /[0-9A-Za-z\u00C0-\u024F.,!?:;)]$/.test(p.nodeValue)){
+            sp.parentNode.insertBefore(document.createTextNode(' '), sp);
+          }
+        }
+        // AFTER: add a space if the following text starts with a word char (not punctuation).
+        var ns = sp.nextSibling;
+        if (!(ns && ns.nodeType===3 && /^\s/.test(ns.nodeValue))){
+          var q = edgeText(sp, true);
+          if (q && !/^\s/.test(q.nodeValue) && WORDL.test(q.nodeValue.charAt(0))){
+            if (sp.nextSibling) sp.parentNode.insertBefore(document.createTextNode(' '), sp.nextSibling);
+            else sp.parentNode.appendChild(document.createTextNode(' '));
+          }
+        }
+      }
+    } catch(e){}
+  }
+  function boot(){ paint(); swapHand(); runLock(); killBanner(); fixSpacing(); }
   if (document.readyState !== 'loading') boot(); else document.addEventListener('DOMContentLoaded', boot);
   // Re-run after JS-injected content (prism captions, orbit, hero) is built.
-  addEventListener('load', function(){ swapHand(); runLock(); killBanner(); });
+  addEventListener('load', function(){ swapHand(); runLock(); fixSpacing(); killBanner(); });
   setTimeout(swapHand, 400); setTimeout(runLock, 700); setTimeout(runLock, 1600);
+  // Google translates asynchronously — re-glue spacing after each likely translation pass.
+  setTimeout(fixSpacing, 900); setTimeout(fixSpacing, 1800); setTimeout(fixSpacing, 3200);
   // The banner iframe is injected asynchronously by Google — hunt it down and keep the page pinned to top.
   setInterval(killBanner, 300);
-  // Belt-and-braces: watch the DOM so the banner is hidden the instant Google adds it.
+  // Belt-and-braces: watch the DOM so the banner is hidden the instant Google adds it,
+  // and re-apply brand spacing shortly after Google mutates the text (debounced).
+  var fixT = null;
+  function onMut(){ killBanner(); if (fixT) clearTimeout(fixT); fixT = setTimeout(fixSpacing, 250); }
   try {
-    var mo = new MutationObserver(killBanner);
+    var mo = new MutationObserver(onMut);
     mo.observe(document.documentElement, { childList:true, subtree:true });
   } catch(e){}
 })();
