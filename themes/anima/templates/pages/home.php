@@ -131,8 +131,8 @@ include theme_path('templates/layouts/header.php');
         <canvas class="tk-fx" id="tkFx" aria-hidden="true"></canvas>
         <div class="tk-copy">
           <div class="tk-eyebrow notranslate" translate="no" id="tkEye"<?= trim((string)($h0['eye'] ?? '')) === '' ? ' hidden' : '' ?>><?= htmlspecialchars((string)($h0['eye'] ?? '')) ?></div>
-          <h1 class="tk-h1" id="tkH1"<?= trim((string)($h0['h'] ?? '')) === '' ? ' hidden' : '' ?>><?= htmlspecialchars((string)($h0['h'] ?? '')) ?></h1>
-          <p class="tk-desc" id="tkDesc"<?= trim((string)($h0['desc'] ?? '')) === '' ? ' hidden' : '' ?>><?= htmlspecialchars((string)($h0['desc'] ?? '')) ?></p>
+          <h1 class="tk-h1 notranslate" translate="no" id="tkH1"<?= trim((string)($h0['h'] ?? '')) === '' ? ' hidden' : '' ?>><?= htmlspecialchars((string)($h0['h'] ?? '')) ?></h1>
+          <p class="tk-desc notranslate" translate="no" id="tkDesc"<?= trim((string)($h0['desc'] ?? '')) === '' ? ' hidden' : '' ?>><?= htmlspecialchars((string)($h0['desc'] ?? '')) ?></p>
           <div class="tk-foot">
             <a class="tk-btn" href="<?= htmlspecialchars(url('contact-us')) ?>">Get in Touch <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <div class="tk-dots" id="tkDots"></div>
@@ -153,7 +153,7 @@ include theme_path('templates/layouts/header.php');
     </div>
     <div class="tk-below">
       <div class="tk-below-l">
-        <h2 class="tk-sub"><span class="blue" id="tkSub"><?= pt($h0['sub']) ?></span></h2>
+        <h2 class="tk-sub"><span class="blue notranslate" translate="no" id="tkSub"><?= pt($h0['sub']) ?></span></h2>
         <p><?= hc('hero_subcopy') ?></p>
       </div>
       <div class="tk-discover">
