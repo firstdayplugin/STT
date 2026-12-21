@@ -120,6 +120,12 @@ $icCal   = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
             </div>
           </div>
           <div class="cx-job-side"><span class="cx-apply"><?= htmlspecialchars(t('apply_now', 'Apply now')) ?> <?= $arrow ?></span></div>
+          <?php /* Hidden, TRANSLATABLE search index: the full job body as real text (not an
+                   attribute) so Google Translate localises it. In Indonesian mode the live
+                   search then matches translated responsibilities/requirements/description,
+                   not just the English index in data-s. Visually hidden, kept in the DOM. */
+             $ix = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($jresp . ' ' . $jreq . ' ' . $jdesc), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+             if ($ix !== ''): ?><span class="cx-job-ix" aria-hidden="true"><?= htmlspecialchars($ix) ?></span><?php endif; ?>
         </a>
         <?php endforeach; ?>
       </div>
