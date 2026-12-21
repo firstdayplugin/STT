@@ -150,6 +150,12 @@
   var sec=document.getElementById('statement');
   if(!sec||!sec.classList.contains('typing')) return;
   var el=document.getElementById('stmtText'); if(!el) return;
+  // Mode terjemahan (ID via Google Translate): JANGAN bungkus teks per-karakter.
+  // Span per-huruf + Google Translate = output berantakan/ter-spasi. Di mode non-EN
+  // biarkan teks polos supaya GT menerjemahkannya bersih sebagai paragraf statis.
+  var _gt=document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+  var _lng=_gt?(decodeURIComponent(_gt[1]).split('/')[2]||'en'):'en';
+  if(_lng && _lng!=='en'){ sec.classList.add('no-type'); return; }
   var kw=/^(Sapta|Tunas|Teknologi|Business|Technology|Solutions|Services|Indonesia|2015)$/i;
   var text=(el.textContent||'').replace(/\s+/g,' ').trim();
   if(!text) return;
