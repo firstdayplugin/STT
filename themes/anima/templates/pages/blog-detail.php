@@ -20,7 +20,6 @@ $blog_sidebar_cats = true;
   <div class="bl-layout bl-detail">
 
     <div class="bl-article-main">
-      <h1 class="bl-article-title"><?= htmlspecialchars($b['judul'] ?? 'Artikel') ?></h1>
 
       <?php if (!empty($b['gambar_utama'])): ?>
       <div class="bl-article-hero">
@@ -31,6 +30,7 @@ $blog_sidebar_cats = true;
       <?php endif; ?>
 
       <article class="bl-article-card">
+        <h1 class="bl-article-title"><?= htmlspecialchars($b['judul'] ?? 'Artikel') ?></h1>
         <?php if (empty($b['gambar_utama'])): ?>
           <div class="bl-article-meta">
             <span class="bl-date"><?= htmlspecialchars($fmt($b['created_at'] ?? '')) ?></span>
