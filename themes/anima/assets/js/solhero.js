@@ -155,7 +155,15 @@
   // biarkan teks polos supaya GT menerjemahkannya bersih sebagai paragraf statis.
   var _gt=document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
   var _lng=_gt?(decodeURIComponent(_gt[1]).split('/')[2]||'en'):'en';
-  if(_lng && _lng!=='en'){ sec.classList.add('no-type'); return; }
+  if(_lng && _lng!=='en'){
+    // Mode terjemahan: JANGAN jalankan efek ketik (span per-huruf bentrok dgn GT).
+    // Teks Indonesia disediakan hand-written via data-idhtml + notranslate pada
+    // #stmtText, lalu swapHand() di header menukarnya — persis seperti hero. Ini
+    // menghindari glitch spasi Google Translate di sekitar nama brand
+    // (mis. "diSapta", "TeknologiDidirikan"). Kita cukup matikan efek ketik.
+    sec.classList.add('no-type');
+    return;
+  }
   var kw=/^(Sapta|Tunas|Teknologi|Business|Technology|Solutions|Services|Indonesia|2015)$/i;
   var text=(el.textContent||'').replace(/\s+/g,' ').trim();
   if(!text) return;
