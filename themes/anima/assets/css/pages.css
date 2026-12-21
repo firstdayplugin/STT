@@ -269,6 +269,10 @@ table.tier tr.grp td{background:var(--bg-soft);font-family:'Space Grotesk',sans-
 .bl-recent li a{display:block;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.4}
 .bl-recent li a:hover{color:var(--blue)}
 .bl-recent li span{display:block;font-size:12px;color:var(--dim);margin-top:4px}
+/* Keep already-visited recent links the same dark colour as the rest (no browser-gray),
+   and make any nested brand/translation spans inherit it. */
+.bl-recent li a:visited{color:var(--ink)}
+.bl-recent li a *{color:inherit}
 /* sidebar category pills (detail page) */
 .bl-side-cats{display:flex;flex-wrap:wrap;gap:10px}
 .bl-side-cats .bl-tab{padding:8px 16px;font-size:13px}
@@ -1567,6 +1571,8 @@ body.sol-modal-open{overflow:hidden}
   background:linear-gradient(90deg,transparent,rgba(90,160,255,.25) 12%,rgba(90,160,255,.25) 88%,transparent)}
 .qs-rail i{position:absolute;top:50%;width:0;height:2px;left:0;transform:translateY(-50%);
   background:linear-gradient(90deg,#5aa0ff,#49d6c7);box-shadow:0 0 14px 1px rgba(90,160,255,.6)}
+/* Decorative connector line + center dots removed per client request. */
+.qs-rail,.qs-node{display:none}
 .qs-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:clamp(22px,2.6vw,42px)}
 .qs-card{position:relative;opacity:0;transform:translateY(40px)}
 .qs-node{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);
