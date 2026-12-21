@@ -150,22 +150,16 @@
   var sec=document.getElementById('statement');
   if(!sec||!sec.classList.contains('typing')) return;
   var el=document.getElementById('stmtText'); if(!el) return;
-  // Mode terjemahan (ID via Google Translate): JANGAN bungkus teks per-karakter.
-  // Span per-huruf + Google Translate = output berantakan/ter-spasi. Di mode non-EN
-  // biarkan teks polos supaya GT menerjemahkannya bersih sebagai paragraf statis.
+  // Pilih SUMBER teks sesuai bahasa. #stmtText dikunci dari Google Translate
+  // (class notranslate) supaya span per-huruf tidak diobrak-abrik GT. Di mode ID
+  // kita ketik teks Indonesia hand-written dari atribut data-id-text (bukan
+  // data-idhtml, agar swapHand() di header tak ikut menukar & bentrok dgn efek
+  // ketik). Jadi animasi ketik tetap jalan DI KEDUA bahasa, teks tetap rapi.
   var _gt=document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
   var _lng=_gt?(decodeURIComponent(_gt[1]).split('/')[2]||'en'):'en';
-  if(_lng && _lng!=='en'){
-    // Mode terjemahan: JANGAN jalankan efek ketik (span per-huruf bentrok dgn GT).
-    // Teks Indonesia disediakan hand-written via data-idhtml + notranslate pada
-    // #stmtText, lalu swapHand() di header menukarnya — persis seperti hero. Ini
-    // menghindari glitch spasi Google Translate di sekitar nama brand
-    // (mis. "diSapta", "TeknologiDidirikan"). Kita cukup matikan efek ketik.
-    sec.classList.add('no-type');
-    return;
-  }
+  var _src=(_lng && _lng!=='en' && el.getAttribute('data-id-text')) ? el.getAttribute('data-id-text') : (el.textContent||'');
   var kw=/^(Sapta|Tunas|Teknologi|Business|Technology|Solutions|Services|Indonesia|2015)$/i;
-  var text=(el.textContent||'').replace(/\s+/g,' ').trim();
+  var text=_src.replace(/\s+/g,' ').trim();
   if(!text) return;
   var esc=function(c){return c==='<'?'&lt;':c==='>'?'&gt;':c==='&'?'&amp;':c;};
   // Spasi = teks biasa (breakable) biar kalimat tetap wrap jadi beberapa baris;

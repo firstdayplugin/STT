@@ -248,7 +248,7 @@ include theme_path('templates/layouts/header.php');
 <section class="statement typing" id="statement">
   <div class="stmt-sticky">
     <div class="wrap">
-      <p class="stmt notranslate" translate="no" id="stmtText" data-idhtml="<?= htmlspecialchars('Selamat datang di Sapta Tunas Teknologi. Didirikan pada tahun 2015, kami adalah penyedia solusi perusahaan terkemuka yang berdedikasi untuk memajukan solusi dan layanan teknologi bisnis di Indonesia. Kami memberdayakan organisasi di semua industri untuk mencapai tujuan mereka dengan biaya TI yang efisien dan mengoptimalkan kinerja sistem.', ENT_QUOTES) ?>"><?= hc('statement_text') ?></p>
+      <p class="stmt notranslate" translate="no" id="stmtText" data-id-text="<?= htmlspecialchars('Selamat datang di Sapta Tunas Teknologi. Didirikan pada tahun 2015, kami adalah penyedia solusi perusahaan terkemuka yang berdedikasi untuk memajukan solusi dan layanan teknologi bisnis di Indonesia. Kami memberdayakan organisasi di semua industri untuk mencapai tujuan mereka dengan biaya TI yang efisien dan mengoptimalkan kinerja sistem.', ENT_QUOTES) ?>"><?= hc('statement_text') ?></p>
     </div>
   </div>
 </section>

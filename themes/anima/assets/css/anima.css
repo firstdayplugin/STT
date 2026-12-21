@@ -1876,8 +1876,3 @@ html,body{top:0!important;position:static!important}
 @keyframes stCaret{0%,49%{opacity:1}50%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.statement.typing .c.cursor::after{animation:none}}
 .statement.typing .wd{white-space:nowrap}
-/* Mode terjemahan (ID): efek ketik dimatikan → paragraf statis, tinggi normal,
-   teks tampil penuh (gelap). Dipasang solhero.js saat bahasa non-EN. */
-.statement.typing.no-type{height:auto}
-.statement.typing.no-type .stmt-sticky{position:static;height:auto;min-height:0;padding:12vh 20px}
-.statement.typing.no-type .stmt{color:#14202E}
