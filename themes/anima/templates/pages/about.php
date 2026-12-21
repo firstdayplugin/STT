@@ -178,7 +178,7 @@ $abhero = aimg('about', 'hero_img', uploads_url('design3/towers-up.jpg'));
       <div class="mj-head">
         <h2 class="notranslate" translate="no">Our <span class="b">Milestone</span></h2>
       </div>
-      <div class="mj-stage"><div class="mj-track" id="mjTrack">
+      <div class="mj-stage"><div class="mj-track notranslate" id="mjTrack" translate="no">
         <?php foreach ($mile_data as $m): list($yr, $items, $img) = $m; ?>
           <div class="mj-slide">
             <div class="mj-txt">
@@ -196,7 +196,7 @@ $abhero = aimg('about', 'hero_img', uploads_url('design3/towers-up.jpg'));
           </div>
         <?php endforeach; ?>
       </div></div>
-      <div class="mj-rail" id="mjRail">
+      <div class="mj-rail notranslate" id="mjRail" translate="no">
         <div class="mj-line"></div><div class="mj-fill" id="mjFill"></div><div class="mj-head-dot" id="mjDot"></div>
         <?php foreach ($mile_data as $i => $m): ?>
           <div class="mj-yr" style="left:<?= $mile_n > 1 ? (($i / ($mile_n - 1)) * 100) : 0 ?>%"><b></b><?= htmlspecialchars($m[0]) ?></div>
