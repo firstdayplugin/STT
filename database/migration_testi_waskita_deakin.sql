@@ -13,6 +13,11 @@
 -- =============================================================================
 SET NAMES utf8mb4;
 
+-- Ensure the media column exists. The home testimonial slider renders $t['bg_image']
+-- as the right-side photo panel; some testimonial tables predate that column, so add it
+-- when missing (MariaDB supports IF NOT EXISTS). No-op where it already exists.
+ALTER TABLE `testimonial` ADD COLUMN IF NOT EXISTS `bg_image` VARCHAR(255) NULL AFTER `foto`;
+
 -- 1) PT Waskita Karya (Persero) Tbk -------------------------------------------
 INSERT INTO `testimonial`
   (`nama`,`slug`,`jabatan`,`perusahaan`,`isi`,`detail`,`rating`,`tipe`,
