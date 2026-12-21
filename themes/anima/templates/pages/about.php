@@ -176,7 +176,7 @@ $abhero = aimg('about', 'hero_img', uploads_url('design3/towers-up.jpg'));
   <section class="mj-wrap" id="mjWrap" aria-label="Our Milestone">
     <div class="mj-pin">
       <div class="mj-head">
-        <h2>Our <span class="b">Milestone</span></h2>
+        <h2 class="notranslate" translate="no">Our <span class="b">Milestone</span></h2>
       </div>
       <div class="mj-stage"><div class="mj-track" id="mjTrack">
         <?php foreach ($mile_data as $m): list($yr, $items, $img) = $m; ?>
