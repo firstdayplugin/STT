@@ -52,7 +52,7 @@ $IND_META = [
   'healthcare'     => ['#19b8a6', ['Clinical AI','Data Infra','Device Security'], '<path d="M3 12h4l2-5 3 10 2-6 1 1h6"/>'],
   'law-enforcement'=> ['#6366f1', ['Encryption','Secure Cloud','Forensics'], '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>'],
   'energy'         => ['#22c197', ['IoT','Monitoring','Resilience'], '<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>'],
-  'telecom'        => ['#22b8e6', ['Cloud','5G','Network'], '<circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 000 7M15.5 8.5a5 5 0 010 7M6 6a9 9 0 000 12M18 6a9 9 0 010 12"/>'],
+  'telecom'        => ['#22b8e6', ['Private Cloud','Edge Computing','Network'], '<circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 000 7M15.5 8.5a5 5 0 010 7M6 6a9 9 0 000 12M18 6a9 9 0 010 12"/>'],
   'cross-industry' => ['#a855f7', ['Tailored','Consulting','End-to-end'], '<path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/>'],
 ];
 $IND_FALLBACK = ['#2f7be0', [], '<path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/>'];
