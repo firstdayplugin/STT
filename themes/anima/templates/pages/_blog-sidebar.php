@@ -46,7 +46,7 @@ $s_showcats = !empty($blog_sidebar_cats);
     <h4><?= ac('blog','years_title') ?></h4>
     <div class="bl-yearsel">
       <select data-nav aria-label="Publishing Year">
-        <option value="<?= htmlspecialchars(url('blog')) ?>"<?= $s_year === 0 ? ' selected' : '' ?>>Any</option>
+        <option value="<?= htmlspecialchars(url('blog')) ?>"<?= $s_year === 0 ? ' selected' : '' ?>><?= ac('blog', 'years_all') ?: 'All years' ?></option>
         <?php foreach ($s_years as $y): $yy = (int)$y['y']; ?>
           <option value="<?= htmlspecialchars(url('blog?year=' . $yy)) ?>"<?= $s_year === $yy ? ' selected' : '' ?>><?= $yy ?> (<?= (int)$y['c'] ?>)</option>
         <?php endforeach; ?>

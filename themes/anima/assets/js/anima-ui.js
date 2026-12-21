@@ -85,12 +85,78 @@
   els.forEach(function(e){ io.observe(e); });
 })();
 
-/* Blog "Publishing Year" dropdown — navigate on change (CSP-safe, no inline handler). */
+/* Blog "Publishing Year" dropdown.
+   A native <select> popup is drawn by the OS, so it looks different on every device. We
+   enhance each select[data-nav] into a custom dropdown that renders identically everywhere
+   (white rounded panel, checkmark on the current value, blue highlight on hover/keyboard).
+   Without JS the native select is kept and still navigates on change. */
 (function(){
+  // Fallback for no-JS enhancement: a native change still navigates.
   document.addEventListener('change', function(e){
     var s = e.target;
     if (s && s.tagName === 'SELECT' && s.hasAttribute('data-nav') && s.value) { window.location.href = s.value; }
   });
+
+  var CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var CHECK = '<svg class="csel-ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+
+  function build(sel){
+    var opts = [].slice.call(sel.options);
+    if (!opts.length) return;
+    var si = sel.selectedIndex < 0 ? 0 : sel.selectedIndex;
+
+    var wrap = document.createElement('div');
+    wrap.className = 'csel';
+
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'csel-btn';
+    btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', sel.getAttribute('aria-label') || 'Select');
+    btn.innerHTML = '<span class="csel-val"></span>' + CHEV;
+    btn.querySelector('.csel-val').textContent = opts[si].text;
+
+    var panel = document.createElement('div');
+    panel.className = 'csel-panel'; panel.setAttribute('role', 'listbox'); panel.hidden = true;
+    opts.forEach(function(o, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'csel-opt' + (i === si ? ' on' : '');
+      b.setAttribute('role', 'option'); b.setAttribute('aria-selected', i === si ? 'true' : 'false');
+      b.setAttribute('data-val', o.value);
+      b.innerHTML = CHECK + '<span></span>';
+      b.querySelector('span').textContent = o.text;
+      panel.appendChild(b);
+    });
+
+    wrap.appendChild(btn); wrap.appendChild(panel);
+    sel.parentNode.insertBefore(wrap, sel);
+    var host = sel.closest('.bl-yearsel') || sel.parentNode;
+    if (host.classList) host.classList.add('csel-on');       // CSS hides the native select + its arrow
+    sel.setAttribute('tabindex', '-1'); sel.setAttribute('aria-hidden', 'true');
+
+    function open(v){
+      panel.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); wrap.classList.toggle('open', v);
+      if (v){ var cur = panel.querySelector('.csel-opt.on') || panel.firstChild; if (cur) cur.focus(); }
+    }
+    function nav(o){ var v = o && o.getAttribute('data-val'); if (v) window.location.href = v; }
+
+    btn.addEventListener('click', function(){ open(panel.hidden); });
+    panel.addEventListener('click', function(e){ var o = e.target.closest('.csel-opt'); if (o) nav(o); });
+    wrap.addEventListener('keydown', function(e){
+      var items = [].slice.call(panel.querySelectorAll('.csel-opt')), idx = items.indexOf(document.activeElement);
+      if (e.key === 'Escape'){ open(false); btn.focus(); }
+      else if (e.key === 'ArrowDown'){ e.preventDefault(); if (panel.hidden) open(true); else if (idx < items.length - 1) items[idx + 1].focus(); }
+      else if (e.key === 'ArrowUp'){ e.preventDefault(); if (idx > 0) items[idx - 1].focus(); }
+      else if ((e.key === 'Enter' || e.key === ' ') && document.activeElement.classList && document.activeElement.classList.contains('csel-opt')){ e.preventDefault(); nav(document.activeElement); }
+    });
+    document.addEventListener('click', function(e){ if (!wrap.contains(e.target)) open(false); });
+  }
+
+  function init(){
+    [].slice.call(document.querySelectorAll('select[data-nav]')).forEach(function(s){
+      if (!s.__csel){ s.__csel = 1; try { build(s); } catch (e) {} }
+    });
+  }
+  if (document.readyState !== 'loading') init(); else document.addEventListener('DOMContentLoaded', init);
 })();
 
 /* Solutions "See More" — smooth animated popup (CSP-safe, delegated). */
