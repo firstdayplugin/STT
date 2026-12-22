@@ -2940,17 +2940,17 @@ button.idc-node{background:none;border:0;padding:0;margin:0;font:inherit;color:i
 .pkg-cmp .crow.head>div{padding:18px 16px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#9fb8da;text-align:center}
 .pkg-cmp .crow.head>div:first-child{text-align:left;color:#6f8ab0;letter-spacing:.14em}
 .pkg-cmp .crow.head .feat{color:#9fe8df}
-.pkg-cmp .cgroup{padding:16px 18px;font-size:18px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5f8ac9;
+.pkg-cmp .cgroup{padding:14px 18px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5f8ac9;
   background:rgba(47,123,224,.07);border-top:1px solid rgba(120,170,255,.1);border-bottom:1px solid rgba(120,170,255,.1)}
 .pkg-cmp .crow.item{border-top:1px solid rgba(120,170,255,.07)}
 .pkg-cmp .crow.item.pkg-reveal{transform:translateY(12px)}
 .pkg-cmp .crow.item.pkg-reveal.in{transform:none}
-.pkg-cmp .crow.item>div{padding:17px 16px;text-align:center;font-size:21px;color:#cdddf2}
+.pkg-cmp .crow.item>div{padding:15px 16px;text-align:center;font-size:14.5px;color:#cdddf2}
 .pkg-cmp .crow.item>div:first-child{text-align:left;color:#aebfd6;font-weight:500}
 .pkg-cmp .crow .feat{background:rgba(47,123,224,.08)}
-.pkg-cmp .svd-yes{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;
+.pkg-cmp .svd-yes{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;
   background:linear-gradient(135deg,rgba(47,123,224,.3),rgba(55,201,189,.3));border:1px solid rgba(55,201,189,.45)}
-.pkg-cmp .svd-yes svg{width:16px;height:16px;stroke:#37c9bd;stroke-width:3;fill:none}
+.pkg-cmp .svd-yes svg{width:13px;height:13px;stroke:#37c9bd;stroke-width:3;fill:none}
 .pkg-cmp .svd-dash{color:#44607f}
 .pkg-cmp .svd-val{color:#cdddf2}
 /* ---- mobile ---- */
@@ -2959,9 +2959,8 @@ button.idc-node{background:none;border:0;padding:0;margin:0;font:inherit;color:i
   .pkg-tier.feat.in{transform:none}
   .pkg-cmp .crow{grid-template-columns:1.35fr .9fr .9fr .9fr}
   .pkg-cmp .crow.head{top:58px}
-  .pkg-cmp .crow.item>div{padding:12px 8px!important;font-size:15px!important}
+  .pkg-cmp .crow.item>div{padding:11px 8px!important;font-size:12px!important}
   .pkg-cmp .crow.head>div{padding:11px 8px!important;font-size:12px!important}
-  .pkg-cmp .cgroup{font-size:14px!important}
   .pkg-cmp .crow>div,.pkg-cmp .crow .tcol{min-width:0;overflow-wrap:anywhere}
   .pkg-flowline{flex-direction:column;align-items:flex-start;gap:16px;max-width:340px;margin:0 auto}
   .pkg-flowline::before{top:26px;bottom:26px;left:23px;right:auto;width:2px;height:auto;background:linear-gradient(180deg,var(--blue),#37c9bd)}

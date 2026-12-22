@@ -87,8 +87,8 @@ $clock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
     <div class="wn-wrap">
       <div class="wn-head">
         <div class="wn-head-t">
-          <div class="k"><?= ac('blog', 'list_kicker') ?: 'Latest' ?></div>
-          <h2><?= ac('blog', 'list_title', true) ?: 'Stories &amp; <span class="g">Insights</span>' ?></h2>
+          <div class="k notranslate" translate="no"><?= ac('blog', 'list_kicker') ?: 'Latest' ?></div>
+          <h2 class="notranslate" translate="no"><?= ac('blog', 'list_title', true) ?: 'Stories &amp; <span class="g">Insights</span>' ?></h2>
         </div>
         <label class="wn-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
