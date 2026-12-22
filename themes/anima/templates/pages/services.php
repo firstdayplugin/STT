@@ -268,7 +268,7 @@ include theme_path('templates/layouts/header.php');
   </section>
 
   <!-- Closing CTA "Finale" (light; meets the footer's white band smoothly) — PRESERVED. -->
-  <section class="cf" aria-label="Contact">
+  <section class="cf notranslate" translate="no" aria-label="Contact">
     <canvas class="cf-bg" id="cfBg" aria-hidden="true"></canvas>
     <span class="au au1" aria-hidden="true"></span><span class="au au2" aria-hidden="true"></span><span class="au au3" aria-hidden="true"></span>
     <span class="ring" aria-hidden="true"></span>

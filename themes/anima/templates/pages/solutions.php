@@ -287,7 +287,7 @@ if (strpos($hero_title_raw, '[') !== false) {
   $cta_b2u = trim((string)$c('cta_btn2_url', '#sdWrap'));
   $cta_href = function ($u) { $u = trim($u); if ($u === '' || $u === '#' || strpos($u, '#') === 0) return ($u === '' ? '#' : $u); return preg_match('#^https?:#', $u) ? $u : url(ltrim($u, '/')); };
   ?>
-  <section class="cf" aria-label="Contact">
+  <section class="cf notranslate" translate="no" aria-label="Contact">
     <canvas class="cf-bg" id="cfBg" aria-hidden="true"></canvas>
     <span class="au au1" aria-hidden="true"></span><span class="au au2" aria-hidden="true"></span><span class="au au3" aria-hidden="true"></span>
     <span class="ring" aria-hidden="true"></span>

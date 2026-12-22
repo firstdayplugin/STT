@@ -173,7 +173,8 @@ include theme_path('templates/layouts/header.php');
       <div class="tk-below-l">
         <h2 class="tk-sub"><span class="blue notranslate" translate="no" id="tkSub"><?= pt($h0['sub']) ?></span></h2>
         <?php // Hand-written ID (same copy as the Statement): Google glues the locked brand name to its neighbours. ?>
-        <p class="notranslate" translate="no" data-idhtml="<?= htmlspecialchars($intro_id, ENT_QUOTES) ?>"><?= hc('hero_subcopy') ?></p>
+        <?php // <div>, not <p>: the CMS editor stores its own <p>, and a <p> inside a <p> splits into two paragraphs. ?>
+        <div class="tk-lead notranslate" translate="no" data-idhtml="<?= htmlspecialchars('<p>' . $intro_id . '</p>', ENT_QUOTES) ?>"><?php $sub = trim(hc('hero_subcopy')); echo stripos($sub, '<p') === 0 ? $sub : '<p>' . $sub . '</p>'; ?></div>
       </div>
       <div class="tk-discover">
         <div class="tk-disc-h"><?= hc('discover_heading') ?></div>

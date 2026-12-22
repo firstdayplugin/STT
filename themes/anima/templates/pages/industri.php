@@ -67,7 +67,7 @@ $IND_FALLBACK = ['#2f7be0', [], '<path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 1
     <div class="ind2-hero-in">
       <div class="ind2-eye"><?= htmlspecialchars($c('title', 'Our Industries')) ?></div>
       <h1 class="notranslate" translate="no" data-idhtml="<?= htmlspecialchars('Dirancang untuk setiap <span class="g">sektor yang Anda layani.</span>', ENT_QUOTES) ?>"><?= htmlspecialchars($c('hero_h1', 'Built for every')) ?> <span class="g"><?= htmlspecialchars($c('hero_h2', 'sector you serve.')) ?></span></h1>
-      <?php if (trim(strip_tags((string)$c('lead', ''))) !== ''): ?><p><?= $c('lead', '') ?></p><?php endif; ?>
+      <?php if (trim(strip_tags((string)$c('lead', ''))) !== ''): ?><p><?= strip_tags(str_replace('</p>', ' ', (string)$c('lead', '')), '<b><strong><i><em><a><br><span>') ?></p><?php endif; ?>
     </div>
   </section>
 
@@ -127,7 +127,7 @@ $IND_FALLBACK = ['#2f7be0', [], '<path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 1
   $cta_b2u = trim((string)$c('cta_btn2_url', 'solutions'));
   $cta_href = function ($u) { $u = trim($u); if ($u === '' || $u === '#' || strpos($u, '#') === 0) return ($u === '' ? '#' : $u); return preg_match('#^https?:#', $u) ? $u : url(ltrim($u, '/')); };
   ?>
-  <section class="cf" aria-label="Contact">
+  <section class="cf notranslate" translate="no" aria-label="Contact">
     <canvas class="cf-bg" id="cfBg" aria-hidden="true"></canvas>
     <span class="au au1" aria-hidden="true"></span><span class="au au2" aria-hidden="true"></span><span class="au au3" aria-hidden="true"></span>
     <span class="ring" aria-hidden="true"></span>

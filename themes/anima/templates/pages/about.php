@@ -295,7 +295,7 @@ $abhero = aimg('about', 'hero_img', uploads_url('design3/towers-up.jpg'));
         <?php $aw_yi++; endforeach; ?>
       </div>
       <?php endif; ?>
-      <div class="aw-hint" aria-hidden="true">hover an award, or click a year, to travel &rarr;</div>
+      <div class="aw-hint notranslate" translate="no" data-idhtml="Arahkan kursor ke penghargaan atau klik tahun untuk menjelajah &rarr;" aria-hidden="true">hover an award, or click a year, to travel &rarr;</div>
     </div>
   </section>
   <script src="<?= theme_asset('assets/js/aboutawards.js') ?>" defer></script>

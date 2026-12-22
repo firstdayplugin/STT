@@ -191,7 +191,7 @@ include theme_path('templates/layouts/header.php');
     <div class="idc-hero-in">
       <div class="idc-eye"><?= htmlspecialchars(get_content('industri', 'detail_eyebrow', 'Industries')) ?></div>
       <h1 class="idc-h1 notranslate" translate="no"><?= $accent($ind_label) ?></h1>
-      <?php if (trim($intro) !== ''): ?><p class="idc-intro"><?= $intro ?></p><?php endif; ?>
+      <?php if (trim($intro) !== ''): ?><p class="idc-intro"><?= strip_tags(str_replace('</p>', ' ', (string)$intro), '<b><strong><i><em><a><br><span>') ?></p><?php endif; ?>
     </div>
     <?php if ($pillars): ?><div class="idc-cue" aria-hidden="true"><?= htmlspecialchars(t('scroll', 'Scroll')) ?></div><?php endif; ?>
   </section>
@@ -276,7 +276,7 @@ include theme_path('templates/layouts/header.php');
   $cta_label = get_content('industri', 'detail_cta_label', t('contact_us', "Let's Discuss Your Needs"));
   $cta_arrow = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   ?>
-  <section class="cf" aria-label="Contact">
+  <section class="cf notranslate" translate="no" aria-label="Contact">
     <canvas class="cf-bg" id="cfBg" aria-hidden="true"></canvas>
     <span class="au au1" aria-hidden="true"></span><span class="au au2" aria-hidden="true"></span><span class="au au3" aria-hidden="true"></span>
     <span class="ring" aria-hidden="true"></span>

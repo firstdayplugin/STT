@@ -116,7 +116,7 @@ include theme_path('templates/layouts/header.php');
   </section>
   <?php endif; ?>
 
-  <section class="sv2-closing">
+  <section class="sv2-closing notranslate" translate="no">
     <h2><?= htmlspecialchars(t('testi_cta_title', 'Ready to build your success story?')) ?></h2>
     <a class="btn sv2-closing-btn" href="<?= htmlspecialchars(url('contact-us')) ?>"><?= htmlspecialchars(t('contact_us', 'Contact Us')) ?> <?= $arrow ?></a>
   </section>

@@ -185,7 +185,7 @@ $render_cross = function () use ($C, $arrow) {
 $render_final = function () use ($C, $T, $p, $arrow) {
     $f = $C['final'] ?? ['One Partner. End-to-End Capability.','', [($T('cta_label') ?: 'Contact Us'), ($p['cta_target'] ?: 'contact-us')]];
     ?>
-    <section class="csd-finale">
+    <section class="csd-finale notranslate" translate="no">
       <h2><?= htmlspecialchars($f[0]) ?></h2>
       <?php if (!empty($f[1])): ?><p class="fin-sub"><?= htmlspecialchars($f[1]) ?></p><?php endif; ?>
       <a class="csd-fbtn" href="<?= htmlspecialchars(url($f[2][1])) ?>"><?= htmlspecialchars($f[2][0]) ?> <?= $arrow ?></a>

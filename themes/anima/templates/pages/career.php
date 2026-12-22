@@ -138,7 +138,7 @@ $icCal   = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
     $cta_text  = $c('cta_text', "We're always looking for great people. Send us your CV and we'll reach out when something fits.");
     $cta_label = $c('cta_label', 'Send your CV');
     ?>
-    <section class="cf" aria-label="Apply">
+    <section class="cf notranslate" translate="no" aria-label="Apply">
       <canvas class="cf-bg" id="cfBg" aria-hidden="true"></canvas>
       <span class="au au1" aria-hidden="true"></span><span class="au au2" aria-hidden="true"></span><span class="au au3" aria-hidden="true"></span>
       <span class="ring" aria-hidden="true"></span>
