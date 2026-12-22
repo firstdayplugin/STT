@@ -26,7 +26,7 @@ return [
   'portfolio_lead'      => ['label'=>'Portfolio — lead',     'type'=>'text', 'group'=>'Portfolio', 'default'=>'The numbers behind our journey delivering business technology solutions across Indonesia since 2015.'],
   'pf1_num'  => ['label'=>'Stat 1 — angka', 'type'=>'text','group'=>'Portfolio','default'=>'10+'],
   'pf1_label'=> ['label'=>'Stat 1 — label', 'type'=>'text','group'=>'Portfolio','default'=>'Years'],
-  'pf1_desc' => ['label'=>'Stat 1 — deskripsi','type'=>'text','group'=>'Portfolio','default'=>'Years delivering enterprise technology solutions across Indonesia since 2015.'],
+  'pf1_desc' => ['label'=>'Stat 1 — deskripsi','type'=>'text','group'=>'Portfolio','default'=>'Delivering enterprise technology solutions across Indonesia since 2015.'],
   'pf2_num'  => ['label'=>'Stat 2 — angka', 'type'=>'text','group'=>'Portfolio','default'=>'~200'],
   'pf2_label'=> ['label'=>'Stat 2 — label', 'type'=>'text','group'=>'Portfolio','default'=>'Professionals'],
   'pf2_desc' => ['label'=>'Stat 2 — deskripsi','type'=>'text','group'=>'Portfolio','default'=>'Certified professionals and engineers behind every engagement.'],
@@ -96,6 +96,8 @@ return [
   'pf_img2' => ['label'=>'Portfolio — gambar 2','type'=>'image','group'=>'Portfolio','default'=>''],
   'pf_img3' => ['label'=>'Portfolio — gambar 3','type'=>'image','group'=>'Portfolio','default'=>''],
   'pf_img4' => ['label'=>'Portfolio — gambar 4','type'=>'image','group'=>'Portfolio','default'=>''],
+  'pf_img5' => ['label'=>'Portfolio — gambar 5','type'=>'image','group'=>'Portfolio','default'=>''],
+  'pf_img6' => ['label'=>'Portfolio — gambar 6','type'=>'image','group'=>'Portfolio','default'=>''],
 
   // ---- Contact (Request Proposal) ----
   'contact_eyebrow'     => ['label'=>'Kontak — eyebrow',     'type'=>'text', 'group'=>'Contact', 'default'=>"Let's Collaborate"],

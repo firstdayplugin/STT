@@ -254,12 +254,16 @@ $__lang_control = function () use ($__lang_mode, $__gt_src, $__gt_flag) {
       if (n.nodeType===1){ var r = deepText(n, !forward); if (r) return r; }
       n = forward ? n.nextSibling : n.previousSibling;
     }
+    // Brand is the first/last thing inside inline markup (<strong>Nutanix ...</strong>): look past the wrapper.
+    var up = sp.parentNode;
+    if (up && up.nodeType===1 && getComputedStyle(up).display==='inline') return edgeText(up, forward);
     return null;
   }
   var WORDL = /[0-9A-Za-z\u00C0-\u024F]/;
   function fixSpacing(){
     try {
-      var sps = document.querySelectorAll('main span[translate="no"]');
+      // Same root as runLock(): Home has no <main>, so a 'main'-only selector skipped it entirely.
+      var sps = (document.querySelector('main')||document.body).querySelectorAll('span[translate="no"]');
       for (var i=0;i<sps.length;i++){
         var sp = sps[i];
         if (sp.hasAttribute('data-idhtml')) continue;

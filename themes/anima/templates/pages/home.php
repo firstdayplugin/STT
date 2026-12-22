@@ -118,6 +118,24 @@ foreach ($slide_rows as $r) {
     ];
 }
 
+// Hand-written Indonesian (ID mode is Google Translate; these are swapped in instead of machine output).
+$intro_id = 'Selamat datang di Sapta Tunas Teknologi. Didirikan pada tahun 2015, kami adalah penyedia solusi perusahaan terkemuka yang berdedikasi untuk memajukan solusi dan layanan teknologi bisnis di Indonesia. Kami memberdayakan organisasi di semua industri untuk mencapai tujuan mereka dengan biaya TI yang efisien dan mengoptimalkan kinerja sistem.';
+// Portfolio stats, keyed by the English text: a label edited in the CMS simply falls back to Google.
+$pf_id = [
+    'Years'         => 'Tahun',
+    'Professionals' => 'Profesional',
+    'Customers'     => 'Pelanggan',
+    'Projects'      => 'Proyek',
+    'Satisfaction'  => 'Kepuasan',
+    'Awards'        => 'Penghargaan',
+    'Delivering enterprise technology solutions across Indonesia since 2015.' => 'Menghadirkan solusi teknologi enterprise di seluruh Indonesia sejak 2015.',
+    'Certified professionals and engineers behind every engagement.'          => 'Tenaga profesional dan engineer bersertifikat di balik setiap proyek.',
+    'Trusted Sapta Tunas for their business transformation.'                  => 'Mempercayakan transformasi bisnisnya kepada Sapta Tunas.',
+    'Delivered projects across enterprise and government sectors.'            => 'Proyek yang telah diselesaikan di sektor enterprise dan pemerintahan.',
+    'Customer satisfaction driven by our success-first approach.'             => 'Kepuasan pelanggan berkat pendekatan yang mengutamakan keberhasilan.',
+    'Industry awards recognising our delivery and expertise.'                 => 'Penghargaan industri atas kinerja dan keahlian kami.',
+];
+
 include theme_path('templates/layouts/header.php');
 ?>
 
@@ -154,7 +172,8 @@ include theme_path('templates/layouts/header.php');
     <div class="tk-below">
       <div class="tk-below-l">
         <h2 class="tk-sub"><span class="blue notranslate" translate="no" id="tkSub"><?= pt($h0['sub']) ?></span></h2>
-        <p><?= hc('hero_subcopy') ?></p>
+        <?php // Hand-written ID (same copy as the Statement): Google glues the locked brand name to its neighbours. ?>
+        <p class="notranslate" translate="no" data-idhtml="<?= htmlspecialchars($intro_id, ENT_QUOTES) ?>"><?= hc('hero_subcopy') ?></p>
       </div>
       <div class="tk-discover">
         <div class="tk-disc-h"><?= hc('discover_heading') ?></div>
@@ -188,12 +207,12 @@ include theme_path('templates/layouts/header.php');
         <p class="tfi-lead"><?= hc('portfolio_lead') ?></p>
         <div class="tfi-list" id="tfiList">
           <div class="tfi-prog"><span class="tfi-prog-fill" id="tfiFill"></span></div>
-          <div class="tfi-item act" data-i="0"><h3><b><?= hc('pf1_num') ?></b> <?= hc('pf1_label') ?></h3><div class="tfi-d"><?= hc('pf1_desc') ?></div></div>
-          <div class="tfi-item dim" data-i="1"><h3><b><?= hc('pf2_num') ?></b> <?= hc('pf2_label') ?></h3><div class="tfi-d"><?= hc('pf2_desc') ?></div></div>
-          <div class="tfi-item dim" data-i="2"><h3><b><?= hc('pf3_num') ?></b> <?= hc('pf3_label') ?></h3><div class="tfi-d"><?= hc('pf3_desc') ?></div></div>
-          <div class="tfi-item dim" data-i="3"><h3><b><?= hc('pf4_num') ?></b> <?= hc('pf4_label') ?></h3><div class="tfi-d"><?= hc('pf4_desc') ?></div></div>
-          <div class="tfi-item dim" data-i="4"><h3><b><?= hc('pf5_num') ?></b> <?= hc('pf5_label') ?></h3><div class="tfi-d"><?= hc('pf5_desc') ?></div></div>
-          <div class="tfi-item dim" data-i="5"><h3><b><?= hc('pf6_num') ?></b> <?= hc('pf6_label') ?></h3><div class="tfi-d"><?= hc('pf6_desc') ?></div></div>
+          <?php for ($i = 1; $i <= 6; $i++):
+              $pf_num = hc("pf{$i}_num"); $pf_label = hc("pf{$i}_label"); $pf_desc = hc("pf{$i}_desc");
+              $pf_lid = $pf_id[hc("pf{$i}_label", true)] ?? ''; $pf_did = $pf_id[hc("pf{$i}_desc", true)] ?? '';
+          ?>
+          <div class="tfi-item <?= $i === 1 ? 'act' : 'dim' ?>" data-i="<?= $i - 1 ?>"><h3<?= $pf_lid !== '' ? ' class="notranslate" translate="no" data-idhtml="' . htmlspecialchars("<b>{$pf_num}</b> {$pf_lid}", ENT_QUOTES) . '"' : '' ?>><b><?= $pf_num ?></b> <?= $pf_label ?></h3><div class="tfi-d<?= $pf_did !== '' ? ' notranslate" translate="no" data-idhtml="' . htmlspecialchars($pf_did, ENT_QUOTES) : '' ?>"><?= $pf_desc ?></div></div>
+          <?php endfor; ?>
           </div>
       </div>
     </div>
@@ -248,7 +267,7 @@ include theme_path('templates/layouts/header.php');
 <section class="statement typing" id="statement">
   <div class="stmt-sticky">
     <div class="wrap">
-      <p class="stmt notranslate" translate="no" id="stmtText" data-id-text="<?= htmlspecialchars('Selamat datang di Sapta Tunas Teknologi. Didirikan pada tahun 2015, kami adalah penyedia solusi perusahaan terkemuka yang berdedikasi untuk memajukan solusi dan layanan teknologi bisnis di Indonesia. Kami memberdayakan organisasi di semua industri untuk mencapai tujuan mereka dengan biaya TI yang efisien dan mengoptimalkan kinerja sistem.', ENT_QUOTES) ?>"><?= hc('statement_text') ?></p>
+      <p class="stmt notranslate" translate="no" id="stmtText" data-id-text="<?= htmlspecialchars($intro_id, ENT_QUOTES) ?>"><?= hc('statement_text') ?></p>
     </div>
   </div>
 </section>
