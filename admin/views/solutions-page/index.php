@@ -45,7 +45,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!empty($_FILES[$field]['name'])) {
             $up = upload_image($_FILES[$field], 'solutions');
             if ($up) return [$up, true];
-            set_flash('error', 'Upload gambar gagal.');
+            $GLOBALS['sp_upload_failed'] = true;
+            set_flash('error', 'Gambar TIDAK terganti: upload gagal (' . round(($_FILES[$field]['size'] ?? 0) / 1048576, 1) . ' MB). Pakai JPG/PNG/WebP maksimal 15 MB.');
             return [null, false];
         }
         if (!empty($_POST['hapus_' . $field])) return [null, true];
@@ -74,7 +75,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $db->execute("UPDATE solutions_section SET $set WHERE id=?", $params);
         save_i18n_fields('solutions_section', $id, $_POST);
         log_activity('update', 'Update solution section: ' . strip_tags($judul));
-        set_flash('success', 'Section diperbarui.');
+        // Do not announce success when the picture was rejected.
+        if (empty($GLOBALS['sp_upload_failed'])) set_flash('success', 'Section diperbarui.');
     }
 
     // ---- Partner logos (each uploaded separately) ----

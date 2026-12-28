@@ -258,7 +258,9 @@ function img_tag(string $src, string $alt = '', string $class = '', string $load
 // Upload gambar
 function upload_image(array $file, string $folder = 'general') {
     if ($file['error'] !== UPLOAD_ERR_OK) return false;
-    if ($file['size'] > MAX_UPLOAD_SIZE) return false;
+    // Design originals (2700px PNG) run 5-6 MB, so allow up to 15 MB here even
+    // where an older config.php still says 5 MB.
+    if ($file['size'] > max(MAX_UPLOAD_SIZE, 15 * 1024 * 1024)) return false;
     
     $finfo = finfo_open(FILEINFO_MIME_TYPE);
     $mime = finfo_file($finfo, $file['tmp_name']);
