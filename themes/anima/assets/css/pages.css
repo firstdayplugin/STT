@@ -2399,6 +2399,8 @@ button.idc-node{background:none;border:0;padding:0;margin:0;font:inherit;color:i
   padding:8px 16px;border-radius:999px;border:1px solid rgba(120,170,255,.28);background:rgba(120,160,235,.08);margin-bottom:26px}
 .cx-badge .dot{width:7px;height:7px;border-radius:50%;background:#37c9bd;box-shadow:0 0 10px 2px rgba(73,214,199,.9)}
 .cx-hero-in h1{font-size:clamp(29px,4.6vw,56px);font-weight:700;letter-spacing:-.035em;line-height:1.08;color:#fff}
+.cx-hero-in h1 .nb{white-space:nowrap}
+@media(min-width:900px){.cx-hero-in h1{margin-inline:-60px}} /* room for the longer Indonesian first line */
 .cx-hero-in h1 .g{background:linear-gradient(110deg,#5aa0ff,#49d6c7 55%,#7c6bff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cx-hero-in>p{margin:22px auto 0;max-width:640px;color:#aebfe0;font-size:clamp(14px,1.3vw,16.5px);line-height:1.7}
 .cx-cta{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}

@@ -59,7 +59,7 @@ $icCal   = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
     <span class="cx-au cx-au1" aria-hidden="true"></span><span class="cx-au cx-au2" aria-hidden="true"></span>
     <div class="cx-hero-in">
       <span class="cx-badge"><span class="dot"></span> <?= $c('badge', "We&rsquo;re hiring") ?></span>
-      <h1 class="notranslate" translate="no" data-idhtml="<?= htmlspecialchars('Bangun masa depan bersama kami.<br><span class="g">Kembangkan karier Anda di Sapta Tunas Teknologi</span>', ENT_QUOTES) ?>"><?= $txt($c('title', 'Build the future with us.')) ?><br><span class="g"><?= $txt($c('title2', 'Grow your career at Sapta Tunas Teknologi')) ?></span></h1>
+      <h1 class="notranslate" translate="no" data-idhtml="<?= htmlspecialchars('Bangun masa depan bersama kami.<br><span class="g">Kembangkan karier&nbsp;Anda&nbsp;di<br><span class="nb">Sapta Tunas Teknologi</span></span>', ENT_QUOTES) ?>"><?= $txt($c('title', 'Build the future with us.')) ?><br><span class="g"><?= preg_replace('/\s*(Sapta Tunas Teknologi)/u', '<br><span class="nb">$1</span>', $txt($c('title2', 'Grow your career at Sapta Tunas Teknologi')), 1) ?></span></h1>
       <?php $lead = trim(strip_tags((string)$c('lead', $lead_default))); if ($lead !== ''): ?><p class="notranslate" translate="no" data-idhtml="<?= htmlspecialchars("Jadilah bagian dari tim yang menghadirkan solusi teknologi inovatif untuk tantangan bisnis modern. Di Sapta Tunas Teknologi, Anda akan bekerja dalam lingkungan kolaboratif yang mendorong pembelajaran, dengan peluang nyata untuk pertumbuhan pribadi maupun profesional.", ENT_QUOTES) ?>"><?= $txt($c('lead', $lead_default)) ?></p><?php endif; ?>
       <div class="cx-cta">
         <a class="cx-btn cx-btn-p" href="#cx-jobs"><?= htmlspecialchars(t('view_open_roles', 'View open roles')) ?> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
@@ -84,7 +84,7 @@ $icCal   = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
         <div class="cx-dd-wrap">
           <label class="cx-dd"><select id="cxRole" aria-label="<?= htmlspecialchars(t('role', 'Role')) ?>">
             <option value=""><?= htmlspecialchars(t('all_roles', 'All roles')) ?></option>
-            <?php foreach ($roles as $r): ?><option value="<?= htmlspecialchars($r['role']) ?>"<?= $irole === $r['role'] ? ' selected' : '' ?>><?= htmlspecialchars($r['role']) ?> (<?= (int)$r['c'] ?>)</option><?php endforeach; ?>
+            <?php foreach ($roles as $r): ?><option class="notranslate" translate="no" value="<?= htmlspecialchars($r['role']) ?>"<?= $irole === $r['role'] ? ' selected' : '' ?>><?= htmlspecialchars($r['role']) ?> (<?= (int)$r['c'] ?>)</option><?php endforeach; ?>
           </select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></label>
           <label class="cx-dd"><select id="cxLoc" aria-label="<?= htmlspecialchars(t('location', 'Location')) ?>">
             <option value=""><?= htmlspecialchars(t('all_locations', 'All locations')) ?></option>
@@ -109,10 +109,10 @@ $icCal   = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
         <a class="cx-job reveal" href="<?= url('career/' . $j['slug']) ?>" data-role="<?= htmlspecialchars((string)($j['role'] ?? '')) ?>" data-loc="<?= htmlspecialchars((string)($j['lokasi'] ?? '')) ?>" data-s="<?= htmlspecialchars($s, ENT_QUOTES) ?>">
           <div class="cx-job-main">
             <div class="cx-job-chips">
-              <?php if (!empty($j['role'])): ?><span class="cx-jchip role"><?= $txt($j['role']) ?></span><?php endif; ?>
+              <?php if (!empty($j['role'])): ?><span class="cx-jchip role notranslate" translate="no"><?= $txt($j['role']) ?></span><?php endif; ?>
               <?php if (!empty($j['lokasi'])): ?><span class="cx-jchip loc"><?= $txt($j['lokasi']) ?></span><?php endif; ?>
             </div>
-            <h3><?= $txt($title) ?></h3>
+            <h3 class="notranslate" translate="no"><?= $txt($title) ?></h3>
             <div class="cx-job-meta">
               <?php if (trim((string)$jenj) !== ''): ?><span><?= $icCap ?><?= $txt($jenj) ?></span><?php endif; ?>
               <?php if (trim((string)($j['pengalaman'] ?? '')) !== ''): ?><span><?= $icBrief ?><?= $txt($j['pengalaman']) ?></span><?php endif; ?>
@@ -120,11 +120,11 @@ $icCal   = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
             </div>
           </div>
           <div class="cx-job-side"><span class="cx-apply"><?= htmlspecialchars(t('apply_now', 'Apply now')) ?> <?= $arrow ?></span></div>
-          <?php /* Hidden, TRANSLATABLE search index: the full job body as real text (not an
+          <?php /* Hidden, TRANSLATABLE search index: title (the visible one stays English) + full job body as real text (not an
                    attribute) so Google Translate localises it. In Indonesian mode the live
                    search then matches translated responsibilities/requirements/description,
                    not just the English index in data-s. Visually hidden, kept in the DOM. */
-             $ix = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($jresp . ' ' . $jreq . ' ' . $jdesc), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+             $ix = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($title . ' ' . ($j['role'] ?? '') . ' ' . $jresp . ' ' . $jreq . ' ' . $jdesc), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
              if ($ix !== ''): ?><span class="cx-job-ix" aria-hidden="true"><?= htmlspecialchars($ix) ?></span><?php endif; ?>
         </a>
         <?php endforeach; ?>

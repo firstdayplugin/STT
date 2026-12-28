@@ -61,7 +61,7 @@ $arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
     <div class="cd-wrap">
       <a class="cd-back" href="<?= htmlspecialchars(url('career')) ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg> <?= htmlspecialchars(t('all_open_roles', 'All open roles')) ?></a>
       <div class="cd-chips">
-        <?php if (!empty($job['role'])): ?><span class="cd-chip role"><?= $txt($job['role']) ?></span><?php endif; ?>
+        <?php if (!empty($job['role'])): ?><span class="cd-chip role notranslate" translate="no"><?= $txt($job['role']) ?></span><?php endif; ?>
         <?php if (!empty($job['lokasi'])): ?><span class="cd-chip loc"><?= $txt($job['lokasi']) ?></span><?php endif; ?>
         <?php if (trim((string)($job['pengalaman'] ?? '')) !== ''): ?><span class="cd-chip typ"><?= $txt($job['pengalaman']) ?></span><?php endif; ?>
       </div>
@@ -98,7 +98,7 @@ $arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
         <h2><?= htmlspecialchars(t('apply_for_role', 'Apply for this role')) ?></h2>
         <div class="cd-apply-sub"><?= htmlspecialchars(t('apply_sub', 'Takes ~3 minutes. We reply to every application.')) ?></div>
         <div class="cd-recap">
-          <?php if (!empty($job['role'])): ?><div><span><?= htmlspecialchars(t('role', 'Role')) ?></span><span><?= $txt($job['role']) ?></span></div><?php endif; ?>
+          <?php if (!empty($job['role'])): ?><div><span><?= htmlspecialchars(t('role', 'Role')) ?></span><span class="notranslate" translate="no"><?= $txt($job['role']) ?></span></div><?php endif; ?>
           <?php if (!empty($job['lokasi'])): ?><div><span><?= htmlspecialchars(t('location', 'Location')) ?></span><span><?= $txt($job['lokasi']) ?></span></div><?php endif; ?>
           <?php if (!empty($job['deadline'])): ?><div><span><?= htmlspecialchars(t('deadline', 'Deadline')) ?></span><span><?= htmlspecialchars($fmt($job['deadline'])) ?></span></div><?php endif; ?>
         </div>
